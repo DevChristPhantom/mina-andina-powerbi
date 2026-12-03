@@ -24,7 +24,7 @@ El acarreo entregó **5.574.036 t de mineral**, un **6,2 % más** que el plan de
 
 ## Informe
 
-Descarga el [PBIX v1.0](https://github.com/DevChristPhantom/mina-andina-powerbi/releases/tag/v1.0) para explorar el informe sin preparar el proyecto de desarrollo.
+Descarga el [PBIX v1.1](https://github.com/DevChristPhantom/mina-andina-powerbi/releases/tag/v1.1) para explorar el informe sin preparar el proyecto de desarrollo.
 
 El proyecto `MinaAndina.pbip` contiene seis páginas: Resumen ejecutivo, Acarreo, Flota, Confiabilidad, Planta y seguridad y Predictivo. Incluye 57 medidas DAX en seis carpetas, 48 tarjetas, 12 gráficos, un grupo de cálculo temporal, parámetros de productividad y precio, y el rol RLS `Supervisor Guardia A`.
 
@@ -59,5 +59,6 @@ El modelo está en TMDL para que cada tabla, relación y medida se pueda revisar
 ## Autor
 
 Christian Wilber Atamari Hancco · [GitHub](https://github.com/DevChristPhantom) · [LinkedIn](https://www.linkedin.com/in/christian-wilber-atamari-hancco-883b2132b)
+
 
 

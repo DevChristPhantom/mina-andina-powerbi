@@ -24,6 +24,7 @@ table Calendario
 		lineageTag: fe1372db-5ed0-4e11-b4fd-7df33bfe71e1
 		summarizeBy: none
 		sourceColumn: Mes
+		sortByColumn: MesNumero
 
 	column SemanaISO
 		dataType: int64
