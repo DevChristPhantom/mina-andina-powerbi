@@ -1,0 +1,7 @@
+# Power BI Project (PBIP): configuración local y caché, no se versionan
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+# El .pbix se publica como Release, no en el repo
+*.pbix
+# Soluciones del ejercicio: nunca subir
+SOLUCIONES*.md

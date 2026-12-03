@@ -1,0 +1,19 @@
+{
+  "name": "Mina Andina",
+  "dataColors": ["#B87333", "#1F3A5F", "#4A90A4", "#7A8B99", "#D9A441", "#5B8C5A", "#C0504D", "#8E6C8A"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#B87333",
+  "good": "#2E7D32",
+  "neutral": "#F2A900",
+  "bad": "#C62828",
+  "maximum": "#1F3A5F",
+  "center": "#F2F4F7",
+  "minimum": "#B87333",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1F2933"},
+    "header": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1F3A5F"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#52606D"},
+    "callout": {"fontFace": "Segoe UI Light", "fontSize": 28, "color": "#1F2933"}
+  }
+}

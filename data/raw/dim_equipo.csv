@@ -1,0 +1,16 @@
+equipo_id,codigo,tipo,modelo,capacidad_t,flota
+1,CAM-01,Camión,CAT 793F,220,Flota 793F
+2,CAM-02,Camión,CAT 793F,220,Flota 793F
+3,CAM-03,Camión,CAT 793F,220,Flota 793F
+4,CAM-04,Camión,CAT 793F,220,Flota 793F
+5,CAM-05,Camión,CAT 793F,220,Flota 793F
+6,CAM-06,Camión,CAT 793F,220,Flota 793F
+7,CAM-07,Camión,CAT 793F,220,Flota 793F
+8,CAM-08,Camión,CAT 793F,220,Flota 793F
+9,CAM-09,Camión,Komatsu 930E,290,Flota 930E
+10,CAM-10,Camión,Komatsu 930E,290,Flota 930E
+11,CAM-11,Camión,Komatsu 930E,290,Flota 930E
+12,CAM-12,Camión,Komatsu 930E,290,Flota 930E
+101,PAL-01,Pala,P&H 4100XPC,0,Carguío
+102,PAL-02,Pala,P&H 4100XPC,0,Carguío
+103,CF-01,Cargador,CAT 994K,0,Carguío
