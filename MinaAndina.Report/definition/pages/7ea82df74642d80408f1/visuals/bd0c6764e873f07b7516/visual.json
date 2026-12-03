@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bd0c6764e873f07b7516",
+  "position": {
+    "x": 995,
+    "y": 105,
+    "z": 2,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Productividad (t/h operativa)"
+                }
+              },
+              "queryRef": "_Medidas.Productividad (t/h operativa)",
+              "nativeQueryRef": "Productividad (t/h operativa)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "014a50fecbe7c357461d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Productividad (t/h operativa)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

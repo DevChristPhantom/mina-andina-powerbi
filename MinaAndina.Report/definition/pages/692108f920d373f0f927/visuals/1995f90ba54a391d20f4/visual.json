@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1995f90ba54a391d20f4",
+  "position": {
+    "x": 45,
+    "y": 105,
+    "z": 0,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Cu fino (t)"
+                }
+              },
+              "queryRef": "_Medidas.Cu fino (t)",
+              "nativeQueryRef": "Cu fino (t)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "88d549ef39e2d58905a7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Cu fino (t)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

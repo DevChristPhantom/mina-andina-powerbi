@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "30655235a33ee03f915c",
+  "position": {
+    "x": 45,
+    "y": 570,
+    "z": 8,
+    "height": 440,
+    "width": 905,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fallas"
+                    }
+                  },
+                  "Property": "sistema"
+                }
+              },
+              "queryRef": "fact_fallas.sistema",
+              "nativeQueryRef": "sistema",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Horas de correctivo por sistema"
+                }
+              },
+              "queryRef": "_Medidas.Horas de correctivo por sistema",
+              "nativeQueryRef": "Horas de correctivo por sistema"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Horas de correctivo por sistema"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9ec72c0f3ab2e038c5d1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Horas de correctivo por sistema"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "56165a81bd6be2b7c59d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_fallas"
+              }
+            },
+            "Property": "sistema"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

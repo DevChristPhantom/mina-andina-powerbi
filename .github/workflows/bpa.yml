@@ -1,0 +1,31 @@
+name: Best Practice Analyzer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  bpa:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar Tabular Editor 2 y reglas BPA de Microsoft
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://github.com/TabularEditor/TabularEditor/releases/download/2.29.0/TabularEditor.Portable.zip" -OutFile te.zip
+          Expand-Archive te.zip -DestinationPath te
+          Invoke-WebRequest "https://raw.githubusercontent.com/microsoft/Analysis-Services/master/BestPracticeRules/BPARules.json" -OutFile BPARules.json
+
+      - name: Analizar el modelo semántico
+        shell: pwsh
+        run: |
+          $modelo = Get-ChildItem -Recurse -Directory -Filter "*.SemanticModel" | Select-Object -First 1
+          if (-not $modelo) { Write-Error "No se encontró la carpeta *.SemanticModel (¿guardaste como .pbip?)"; exit 1 }
+          $ruta = Join-Path $modelo.FullName "definition"
+          if (-not (Test-Path $ruta)) { $ruta = Join-Path $modelo.FullName "model.bim" }
+          Write-Host "Modelo: $ruta"
+          $p = Start-Process -FilePath "te\TabularEditor.exe" -ArgumentList "`"$ruta`" -A BPARules.json -G" -NoNewWindow -Wait -PassThru
+          exit $p.ExitCode
+

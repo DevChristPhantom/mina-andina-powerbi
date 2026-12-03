@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f3abfe91aaca5a342a91",
+  "position": {
+    "x": 45,
+    "y": 320,
+    "z": 4,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Camión crítico"
+                }
+              },
+              "queryRef": "_Medidas.Camión crítico",
+              "nativeQueryRef": "Camión crítico"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c99d8fbe88bd5de1c85d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Camión crítico"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

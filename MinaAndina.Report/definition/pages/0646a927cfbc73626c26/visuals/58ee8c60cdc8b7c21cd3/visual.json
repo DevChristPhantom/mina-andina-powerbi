@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "58ee8c60cdc8b7c21cd3",
+  "position": {
+    "x": 45,
+    "y": 570,
+    "z": 8,
+    "height": 440,
+    "width": 905,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_frente"
+                    }
+                  },
+                  "Property": "frente"
+                }
+              },
+              "queryRef": "dim_frente.frente",
+              "nativeQueryRef": "frente",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Toneladas mineral"
+                }
+              },
+              "queryRef": "_Medidas.Toneladas mineral",
+              "nativeQueryRef": "Toneladas mineral"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Toneladas desmonte"
+                }
+              },
+              "queryRef": "_Medidas.Toneladas desmonte",
+              "nativeQueryRef": "Toneladas desmonte"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Toneladas mineral"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "76656d260953ba4da253",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Toneladas mineral"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2ba6ec30f19af0a43901",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_frente"
+              }
+            },
+            "Property": "frente"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

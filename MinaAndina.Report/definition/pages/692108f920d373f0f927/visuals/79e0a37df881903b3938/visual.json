@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "79e0a37df881903b3938",
+  "position": {
+    "x": 520,
+    "y": 320,
+    "z": 5,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Índice de frecuencia (IF)"
+                }
+              },
+              "queryRef": "_Medidas.Índice de frecuencia (IF)",
+              "nativeQueryRef": "Índice de frecuencia (IF)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f9e68158971931b66bc4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Índice de frecuencia (IF)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

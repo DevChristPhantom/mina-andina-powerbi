@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "93f9c45a10f9254d4180",
+  "position": {
+    "x": 520,
+    "y": 320,
+    "z": 5,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Precisión de alertas"
+                }
+              },
+              "queryRef": "_Medidas.Precisión de alertas",
+              "nativeQueryRef": "Precisión de alertas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "061cd03b05f3a9bd4558",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Precisión de alertas"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

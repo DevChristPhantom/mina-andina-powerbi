@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "63c4f7799bc4c52e3caf",
+  "position": {
+    "x": 1470,
+    "y": 320,
+    "z": 7,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Horas operativas"
+                }
+              },
+              "queryRef": "_Medidas.Horas operativas",
+              "nativeQueryRef": "Horas operativas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "064f1d22c807935114af",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Horas operativas"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

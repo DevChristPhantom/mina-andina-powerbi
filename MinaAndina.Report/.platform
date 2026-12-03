@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MinaAndina"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b5e5850d-3b33-49d9-8b61-06515d5ab6b5"
+  }
+}

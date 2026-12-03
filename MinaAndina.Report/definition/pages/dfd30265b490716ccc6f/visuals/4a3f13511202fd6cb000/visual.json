@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4a3f13511202fd6cb000",
+  "position": {
+    "x": 995,
+    "y": 105,
+    "z": 2,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Toneladas mineral"
+                }
+              },
+              "queryRef": "_Medidas.Toneladas mineral",
+              "nativeQueryRef": "Toneladas mineral"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0f78ac7d07c1c1c0da31",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Toneladas mineral"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

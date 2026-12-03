@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2a540d9e9869085c1a18",
+  "position": {
+    "x": 995,
+    "y": 105,
+    "z": 2,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Toneladas desmonte"
+                }
+              },
+              "queryRef": "_Medidas.Toneladas desmonte",
+              "nativeQueryRef": "Toneladas desmonte"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3f0d086d46ef511bf4c5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Toneladas desmonte"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

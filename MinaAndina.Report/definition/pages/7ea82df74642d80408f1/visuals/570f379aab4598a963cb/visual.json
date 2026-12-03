@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "570f379aab4598a963cb",
+  "position": {
+    "x": 45,
+    "y": 105,
+    "z": 0,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Disponibilidad física"
+                }
+              },
+              "queryRef": "_Medidas.Disponibilidad física",
+              "nativeQueryRef": "Disponibilidad física"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "926ab2aaf076b95e12d5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Disponibilidad física"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

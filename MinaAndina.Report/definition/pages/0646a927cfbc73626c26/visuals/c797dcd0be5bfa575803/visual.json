@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c797dcd0be5bfa575803",
+  "position": {
+    "x": 995,
+    "y": 570,
+    "z": 9,
+    "height": 440,
+    "width": 905,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_destino"
+                    }
+                  },
+                  "Property": "destino"
+                }
+              },
+              "queryRef": "dim_destino.destino",
+              "nativeQueryRef": "destino",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tiempo de ciclo promedio (min)"
+                }
+              },
+              "queryRef": "_Medidas.Tiempo de ciclo promedio (min)",
+              "nativeQueryRef": "Tiempo de ciclo promedio (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tiempo de ciclo P90 (min)"
+                }
+              },
+              "queryRef": "_Medidas.Tiempo de ciclo P90 (min)",
+              "nativeQueryRef": "Tiempo de ciclo P90 (min)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Tiempo de ciclo promedio (min)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f2dd85013ba5519db1fd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Tiempo de ciclo promedio (min)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7554838b7071b5cba054",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_destino"
+              }
+            },
+            "Property": "destino"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

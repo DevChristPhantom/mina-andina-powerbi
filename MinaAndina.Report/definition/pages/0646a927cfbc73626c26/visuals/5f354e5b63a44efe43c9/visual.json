@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5f354e5b63a44efe43c9",
+  "position": {
+    "x": 1470,
+    "y": 105,
+    "z": 3,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ratio de desbroce"
+                }
+              },
+              "queryRef": "_Medidas.Ratio de desbroce",
+              "nativeQueryRef": "Ratio de desbroce"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dace22390f9e8dbb4f07",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Ratio de desbroce"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "51ff901788402fa99e0e",
+  "position": {
+    "x": 1470,
+    "y": 320,
+    "z": 7,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Brecha Cu fino (t)"
+                }
+              },
+              "queryRef": "_Medidas.Brecha Cu fino (t)",
+              "nativeQueryRef": "Brecha Cu fino (t)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7c69a4b699e46ab69604",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Brecha Cu fino (t)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

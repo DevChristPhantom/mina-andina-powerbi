@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "698c52b8e338fa716c19",
+  "position": {
+    "x": 45,
+    "y": 105,
+    "z": 0,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Días con alerta"
+                }
+              },
+              "queryRef": "_Medidas.Días con alerta",
+              "nativeQueryRef": "Días con alerta"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d7f1f0b3a1da3b9c2c02",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Días con alerta"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

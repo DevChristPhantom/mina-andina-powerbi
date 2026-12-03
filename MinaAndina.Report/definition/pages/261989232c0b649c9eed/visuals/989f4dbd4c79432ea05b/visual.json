@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "989f4dbd4c79432ea05b",
+  "position": {
+    "x": 45,
+    "y": 105,
+    "z": 0,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Número de fallas"
+                }
+              },
+              "queryRef": "_Medidas.Número de fallas",
+              "nativeQueryRef": "Número de fallas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3bea7d30c9376a5e0ddf",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Número de fallas"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

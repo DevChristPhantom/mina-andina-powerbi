@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "282c6f2659c2df794383",
+  "position": {
+    "x": 995,
+    "y": 105,
+    "z": 2,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Fallas anticipadas"
+                }
+              },
+              "queryRef": "_Medidas.Fallas anticipadas",
+              "nativeQueryRef": "Fallas anticipadas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5e64a9f800f7eabf8580",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Fallas anticipadas"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

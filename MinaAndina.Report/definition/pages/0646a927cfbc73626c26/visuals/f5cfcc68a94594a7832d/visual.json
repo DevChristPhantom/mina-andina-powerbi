@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f5cfcc68a94594a7832d",
+  "position": {
+    "x": 995,
+    "y": 320,
+    "z": 6,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tiempo de ciclo P90 (min)"
+                }
+              },
+              "queryRef": "_Medidas.Tiempo de ciclo P90 (min)",
+              "nativeQueryRef": "Tiempo de ciclo P90 (min)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "66323139ca61e3e8abe5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Tiempo de ciclo P90 (min)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

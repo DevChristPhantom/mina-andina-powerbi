@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f6de450a3e73fc404a8c",
+  "position": {
+    "x": 45,
+    "y": 320,
+    "z": 4,
+    "height": 190,
+    "width": 435,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% acumulado Pareto"
+                }
+              },
+              "queryRef": "_Medidas.% acumulado Pareto",
+              "nativeQueryRef": "% acumulado Pareto"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "22b78103c6122232c888",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "% acumulado Pareto"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
