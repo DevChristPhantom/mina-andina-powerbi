@@ -1,0 +1,44 @@
+table fact_fallas
+	lineageTag: 4d82fc85-e4b3-44a7-8af2-d8776634e2ad
+
+	column falla_id
+		dataType: int64
+		lineageTag: 0305b026-3c5d-42ea-8c4f-956073ef66b4
+		summarizeBy: none
+		sourceColumn: falla_id
+
+	column equipo_id
+		dataType: int64
+		lineageTag: 48e60f51-b8f0-4588-86cd-962b55ec2962
+		summarizeBy: none
+		sourceColumn: equipo_id
+
+	column inicio
+		dataType: dateTime
+		lineageTag: 2ab4e2f5-3165-4754-a841-4a04ae0c948d
+		summarizeBy: none
+		sourceColumn: inicio
+
+	column duracion_h
+		dataType: double
+		lineageTag: c5d35810-361b-48a2-89e1-205e6fd8d68f
+		summarizeBy: none
+		sourceColumn: duracion_h
+
+	column sistema
+		dataType: string
+		lineageTag: 8f30b60d-69d9-4eff-96b5-c00fe0c450f1
+		summarizeBy: none
+		sourceColumn: sistema
+
+	partition fact_fallas = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "fact_fallas.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Tipos=Table.TransformColumnTypes(Enc,{{"falla_id",Int64.Type},{"equipo_id",Int64.Type},{"inicio",type datetime},{"duracion_h",type number},{"sistema",type text}},"en-US")
+				in Tipos
+
+	annotation PBI_ResultType = Table
+

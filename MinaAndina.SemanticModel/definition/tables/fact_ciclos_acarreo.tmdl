@@ -1,0 +1,213 @@
+table fact_ciclos_acarreo
+	lineageTag: bc329f74-db04-4852-95db-d925fe4225db
+
+	column ciclo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 19914a47-a550-44af-9b22-a4292dae5fcb
+		summarizeBy: none
+		sourceColumn: ciclo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_hora_inicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 051532cd-57fd-4c02-b4bd-ff7f320415d5
+		summarizeBy: none
+		sourceColumn: fecha_hora_inicio
+
+		variation Variation
+			isDefault
+			relationship: edb44306-7fdd-44dc-a0e9-939b0fbfeed6
+			defaultHierarchy: LocalDateTable_1f086b2c-7337-4767-833f-001350ba94cb.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column pala_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 23eb4098-7878-4770-9423-1f7bd688f78a
+		summarizeBy: none
+		sourceColumn: pala_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column operador_id
+		dataType: int64
+		lineageTag: 74c4325f-a006-48d3-9ad2-a5b2eae8039c
+		summarizeBy: none
+		sourceColumn: operador_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column frente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 48eb2634-7217-49b2-a2db-32d4a9193ad0
+		summarizeBy: none
+		sourceColumn: frente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column destino_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b58d93f4-d452-4f2b-89ac-e4928d59457c
+		summarizeBy: none
+		sourceColumn: destino_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column toneladas
+		dataType: double
+		lineageTag: 0a507f88-940f-460f-821a-31a444b64afb
+		summarizeBy: none
+		sourceColumn: toneladas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ley_cu_pct
+		dataType: double
+		lineageTag: 140310e1-2b3a-4b34-b9cd-06953c26eeae
+		summarizeBy: none
+		sourceColumn: ley_cu_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_espera
+		dataType: double
+		lineageTag: 270c234d-afc1-4204-a6a1-4d78d946b1e1
+		summarizeBy: none
+		sourceColumn: min_espera
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_carga
+		dataType: double
+		lineageTag: 81b91a83-cf1b-451b-8c18-f9ae85621090
+		summarizeBy: none
+		sourceColumn: min_carga
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_acarreo
+		dataType: double
+		lineageTag: e55067c2-a04e-4877-b091-0d2feb9cfc6a
+		summarizeBy: none
+		sourceColumn: min_acarreo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_descarga
+		dataType: double
+		lineageTag: c6ace704-f795-4172-836d-c1c540554ab5
+		summarizeBy: none
+		sourceColumn: min_descarga
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_retorno
+		dataType: double
+		lineageTag: 350b4211-f54f-4f51-9602-d92fb0bc33a1
+		summarizeBy: none
+		sourceColumn: min_retorno
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column combustible_l
+		dataType: double
+		lineageTag: b1101705-c983-4925-bbb7-ee10300a1703
+		summarizeBy: none
+		sourceColumn: combustible_l
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column equipo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 202e07fe-1c26-4511-a4bc-8520061b8ecd
+		summarizeBy: none
+		sourceColumn: equipo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_operativa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f49f21d2-19a2-42dd-8e10-b289e032cc1e
+		summarizeBy: none
+		sourceColumn: fecha_operativa
+
+		variation Variation
+			isDefault
+			relationship: d557d7ad-dbc3-4ed8-8343-b7f380da6c1c
+			defaultHierarchy: LocalDateTable_2dfa8e90-21bb-4825-a00e-a0627a3a8b00.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column turno
+		dataType: string
+		lineageTag: 19104e9b-62cc-49dc-aa05-5bc0c7e3e66c
+		summarizeBy: none
+		sourceColumn: turno
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_ciclo
+		dataType: double
+		lineageTag: 98a24974-3d58-4002-b117-65b27fbe9330
+		summarizeBy: none
+		sourceColumn: min_ciclo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_ciclos_acarreo = m
+		mode: import
+		source =
+				let
+				   Ruta=RutaDatos,
+				 Csv=Csv.Document(File.Contents(Ruta & "fact_ciclos_acarreo.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				 Enc=Table.PromoteHeaders(Csv,[PromoteAllScalars=true]),
+				 Dedup=Table.Distinct(Enc),
+				 Cam=Table.TransformColumns(Dedup,{{"camion",each let c=Text.Upper(Text.Replace(Text.Trim(_)," ","")) in if Text.Contains(c,"-") then c else Text.Insert(c,3,"-"),type text}}),
+				 Tipos=Table.TransformColumnTypes(Cam,{{"ciclo_id",Int64.Type},{"fecha_hora_inicio",type datetime},{"pala_id",Int64.Type},{"operador_id",Int64.Type},{"frente_id",Int64.Type},{"destino_id",Int64.Type},{"toneladas",type number},{"ley_cu_pct",type number},{"min_espera",type number},{"min_carga",type number},{"min_acarreo",type number},{"min_descarga",type number},{"min_retorno",type number},{"combustible_l",type number}},"en-US"),
+				 EqCsv=Csv.Document(File.Contents(Ruta & "dim_equipo.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				 Eq=Table.TransformColumnTypes(Table.PromoteHeaders(EqCsv,[PromoteAllScalars=true]),{{"equipo_id",Int64.Type},{"capacidad_t",type number}},"en-US"),
+				 Join=Table.NestedJoin(Tipos,{"camion"},Eq,{"codigo"},"equipo",JoinKind.LeftOuter),
+				 Expand=Table.ExpandTableColumn(Join,"equipo",{"equipo_id","capacidad_t"},{"equipo_id","capacidad_t"}),
+				 Check=if Table.RowCount(Table.SelectRows(Expand,each [equipo_id]=null))>0 then error "Camiones sin correspondencia" else Expand,
+				 Valid=Table.SelectRows(Check,each [toneladas]>0 and [toneladas]<=[capacidad_t]*1.15),
+				 Fecha=Table.AddColumn(Valid,"fecha_operativa",each Date.From([fecha_hora_inicio]-#duration(0,7,0,0)),type date),
+				 Turno=Table.AddColumn(Fecha,"turno",each if Time.From([fecha_hora_inicio])>=#time(7,0,0) and Time.From([fecha_hora_inicio])<#time(19,0,0) then "Día" else "Noche",type text),
+				 Ciclo=Table.AddColumn(Turno,"min_ciclo",each [min_espera]+[min_carga]+[min_acarreo]+[min_descarga]+[min_retorno],type number),
+				 Operador=Table.ReplaceValue(Ciclo,null,0,Replacer.ReplaceValue,{"operador_id"}),
+				 Final=Table.TransformColumnTypes(Table.RemoveColumns(Operador,{"camion","capacidad_t"}),{{"operador_id",Int64.Type}})
+				in Final
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

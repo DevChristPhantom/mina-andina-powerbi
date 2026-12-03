@@ -1,0 +1,53 @@
+table fact_telemetria_diaria
+	lineageTag: 9a1da049-1821-4be9-9d2f-cdc7180bd279
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e1f4d2df-9148-4b74-a3a5-463c1243c3fa
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column equipo_id
+		dataType: int64
+		lineageTag: 3880f3dc-94bf-42fc-a10b-5c62d5c2a010
+		summarizeBy: none
+		sourceColumn: equipo_id
+
+	column temp_motor_max_c
+		dataType: double
+		lineageTag: f9aa94f6-10cb-4e73-bf76-ec5559077217
+		summarizeBy: none
+		sourceColumn: temp_motor_max_c
+
+	column presion_neumatico_min_psi
+		dataType: double
+		lineageTag: 440b8c9b-5211-494c-a760-5201da6cf48b
+		summarizeBy: none
+		sourceColumn: presion_neumatico_min_psi
+
+	column vibracion_rms_g
+		dataType: double
+		lineageTag: 8e6c84ef-2dd3-41d9-9daf-f8ebbc8f2752
+		summarizeBy: none
+		sourceColumn: vibracion_rms_g
+
+	column n_alertas
+		dataType: int64
+		lineageTag: bb55fe97-2efd-46ae-9ecc-bc9e458f1866
+		summarizeBy: none
+		sourceColumn: n_alertas
+
+	partition fact_telemetria_diaria = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "fact_telemetria_diaria.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Tipos=Table.TransformColumnTypes(Enc,{{"fecha",type date},{"equipo_id",Int64.Type},{"temp_motor_max_c",type number},{"presion_neumatico_min_psi",type number},{"vibracion_rms_g",type number},{"n_alertas",Int64.Type}},"en-US")
+				in Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,43 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-ES
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fact_ciclos_acarreo","RutaDatos","dim_equipo","dim_operador","dim_frente","dim_destino","fact_tiempos_equipo","fact_fallas","fact_telemetria_diaria","fact_incidentes","horas_hombre_mensual","planta_concentradora","plan_mensual","Calendario","dim_turno","dim_guardia","ParametroPrecio","ParametroProductividad","_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_ciclos_acarreo
+ref table DateTableTemplate_059b5f1e-7962-401d-9893-1f08b64c1814
+ref table LocalDateTable_1f086b2c-7337-4767-833f-001350ba94cb
+ref table LocalDateTable_2dfa8e90-21bb-4825-a00e-a0627a3a8b00
+ref table dim_equipo
+ref table dim_operador
+ref table dim_frente
+ref table dim_destino
+ref table fact_tiempos_equipo
+ref table fact_fallas
+ref table fact_telemetria_diaria
+ref table fact_incidentes
+ref table horas_hombre_mensual
+ref table planta_concentradora
+ref table plan_mensual
+ref table Calendario
+ref table dim_turno
+ref table dim_guardia
+ref table ParametroPrecio
+ref table ParametroProductividad
+ref table _Medidas
+ref table 'Inteligencia de tiempo'
+
+ref role 'Supervisor Guardia A'
+
+ref cultureInfo es-ES
+

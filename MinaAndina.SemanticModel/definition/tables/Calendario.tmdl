@@ -1,0 +1,59 @@
+table Calendario
+	lineageTag: c3981ff8-b1f8-4396-9503-1de3d04716ba
+
+	column Fecha
+		dataType: dateTime
+		lineageTag: c9b277e8-8255-40ea-84e7-8ace8b3cb2a6
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column Anio
+		dataType: int64
+		lineageTag: 6ab090e2-6031-4ea7-83fd-454f6708bbaa
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column MesNumero
+		dataType: int64
+		lineageTag: 83df4639-1311-416f-a516-2873bf70294c
+		summarizeBy: none
+		sourceColumn: MesNumero
+
+	column Mes
+		dataType: string
+		lineageTag: fe1372db-5ed0-4e11-b4fd-7df33bfe71e1
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column SemanaISO
+		dataType: int64
+		lineageTag: 31a3038b-a709-4769-abb4-c563dcc79904
+		summarizeBy: none
+		sourceColumn: SemanaISO
+
+	column DiaSemana
+		dataType: string
+		lineageTag: 252ce2bb-f3f8-44f7-8732-7fa8f24e1600
+		summarizeBy: none
+		sourceColumn: DiaSemana
+
+	column EsTemporadaLluvias
+		dataType: boolean
+		lineageTag: d1c0bff0-e515-4a8e-8432-74baf7cad888
+		summarizeBy: none
+		sourceColumn: EsTemporadaLluvias
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				Fechas=Table.FromList(List.Dates(#date(2026,1,1),181,#duration(1,0,0,0)),Splitter.SplitByNothing(),{"Fecha"}),
+				FechaTipo=Table.TransformColumnTypes(Fechas,{{"Fecha",type date}}),
+				Anio=Table.AddColumn(FechaTipo,"Anio",each Date.Year([Fecha]),Int64.Type),
+				MesNumero=Table.AddColumn(Anio,"MesNumero",each Date.Month([Fecha]),Int64.Type),
+				Mes=Table.AddColumn(MesNumero,"Mes",each Date.MonthName([Fecha],"es-PE"),type text),
+				SemanaISO=Table.AddColumn(Mes,"SemanaISO",each Number.IntegerDivide(Date.DayOfYear(Date.AddDays([Fecha],3-Date.DayOfWeek([Fecha],Day.Monday)))-1,7)+1,Int64.Type),
+				DiaSemana=Table.AddColumn(SemanaISO,"DiaSemana",each Date.DayOfWeekName([Fecha],"es-PE"),type text),
+				Lluvias=Table.AddColumn(DiaSemana,"EsTemporadaLluvias",each [MesNumero]<=3,type logical)
+				in Lluvias
+

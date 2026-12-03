@@ -1,0 +1,89 @@
+relationship edb44306-7fdd-44dc-a0e9-939b0fbfeed6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_ciclos_acarreo.fecha_hora_inicio
+	toColumn: LocalDateTable_1f086b2c-7337-4767-833f-001350ba94cb.Date
+
+relationship d557d7ad-dbc3-4ed8-8343-b7f380da6c1c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_ciclos_acarreo.fecha_operativa
+	toColumn: LocalDateTable_2dfa8e90-21bb-4825-a00e-a0627a3a8b00.Date
+
+relationship 4abeb611-6d1b-596c-8c09-0ddb5158f12b
+	fromColumn: fact_ciclos_acarreo.fecha_operativa
+	toColumn: Calendario.Fecha
+
+relationship 8e067155-f6b4-50b9-88d7-a1345e49617b
+	fromColumn: fact_tiempos_equipo.fecha
+	toColumn: Calendario.Fecha
+
+relationship 2cb309ae-3296-5c58-a338-7a6b2c191a42
+	fromColumn: fact_telemetria_diaria.fecha
+	toColumn: Calendario.Fecha
+
+relationship fadda9f4-3146-58a0-8baa-13639872d1f8
+	fromColumn: planta_concentradora.fecha
+	toColumn: Calendario.Fecha
+
+relationship a6d2b1a7-1c78-544d-9dcc-ea9c4b714865
+	fromColumn: fact_incidentes.fecha
+	toColumn: Calendario.Fecha
+
+relationship 3fb8e9b7-9142-5ba1-b9b8-d241c4d89366
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_fallas.inicio
+	toColumn: Calendario.Fecha
+
+relationship 87befb6b-26b1-5522-a736-ac6bd0b5f173
+	fromColumn: plan_mensual.mes
+	toColumn: Calendario.Fecha
+
+relationship 712519e5-58ae-5bee-9549-6299442b120d
+	fromColumn: horas_hombre_mensual.mes
+	toColumn: Calendario.Fecha
+
+relationship 46b46d50-b0ae-5c75-95ef-a0cb5fe3a9b9
+	fromColumn: fact_ciclos_acarreo.equipo_id
+	toColumn: dim_equipo.equipo_id
+
+relationship 4b28ce95-152f-5999-81de-2055d29f6651
+	fromColumn: fact_tiempos_equipo.equipo_id
+	toColumn: dim_equipo.equipo_id
+
+relationship 3257d705-766d-5370-8777-5003babc4260
+	fromColumn: fact_telemetria_diaria.equipo_id
+	toColumn: dim_equipo.equipo_id
+
+relationship 7a24c7b8-8244-5dde-90f1-24aed0ccd1cb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_fallas.equipo_id
+	toColumn: dim_equipo.equipo_id
+
+relationship a363ea72-1f11-5843-92c0-aad82e1737dc
+	fromColumn: fact_ciclos_acarreo.operador_id
+	toColumn: dim_operador.operador_id
+
+relationship 92db2e63-9fa0-5247-af07-11b489148259
+	fromColumn: fact_ciclos_acarreo.frente_id
+	toColumn: dim_frente.frente_id
+
+relationship f4c8c7c3-c06f-58e4-9eee-c54e102e6774
+	fromColumn: fact_ciclos_acarreo.destino_id
+	toColumn: dim_destino.destino_id
+
+relationship 0795da3e-23a2-52c5-8789-4c3de61af13f
+	fromColumn: fact_ciclos_acarreo.turno
+	toColumn: dim_turno.turno
+
+relationship f5f8c692-609b-5374-a1ce-3be619c5f272
+	fromColumn: fact_tiempos_equipo.turno
+	toColumn: dim_turno.turno
+
+relationship a347968a-1a61-54bd-b060-6843cc910809
+	isActive: false
+	fromColumn: fact_ciclos_acarreo.pala_id
+	toColumn: dim_equipo.equipo_id
+
+relationship 581dd74f-73a5-511d-80a3-162dc60af366
+	fromColumn: dim_operador.guardia
+	toColumn: dim_guardia.guardia
+

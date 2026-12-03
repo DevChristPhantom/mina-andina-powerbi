@@ -1,0 +1,65 @@
+table fact_tiempos_equipo
+	lineageTag: d8c97d82-7a5c-49a8-a90b-3d05405db218
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 61074d7b-ae97-4f06-acdd-32463f53ea6e
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column turno
+		dataType: string
+		lineageTag: 2132dcaf-100d-4dbc-9d00-c9167e4d2e34
+		summarizeBy: none
+		sourceColumn: turno
+
+	column equipo_id
+		dataType: int64
+		lineageTag: d4adf811-c145-456c-a87b-1ba5f32d9700
+		summarizeBy: none
+		sourceColumn: equipo_id
+
+	column h_operativas
+		dataType: double
+		lineageTag: 10de8956-bbd0-42b3-94d4-fc5c9f24e6d8
+		summarizeBy: none
+		sourceColumn: h_operativas
+
+	column h_demora
+		dataType: double
+		lineageTag: 7a3882f1-e239-45fe-ae92-912820c6a7fd
+		summarizeBy: none
+		sourceColumn: h_demora
+
+	column h_standby
+		dataType: double
+		lineageTag: ee4a57b8-dd16-48c2-938f-2ae2d749a253
+		summarizeBy: none
+		sourceColumn: h_standby
+
+	column h_mant_programado
+		dataType: double
+		lineageTag: 07c4295a-a0d3-4fcd-ba5c-0a534f876511
+		summarizeBy: none
+		sourceColumn: h_mant_programado
+
+	column h_mant_correctivo
+		dataType: double
+		lineageTag: 5e2ade9b-d7e6-4499-aea8-1cdffaf2a6c0
+		summarizeBy: none
+		sourceColumn: h_mant_correctivo
+
+	partition fact_tiempos_equipo = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "fact_tiempos_equipo.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Tipos=Table.TransformColumnTypes(Enc,{{"fecha",type date},{"turno",type text},{"equipo_id",Int64.Type},{"h_operativas",type number},{"h_demora",type number},{"h_standby",type number},{"h_mant_programado",type number},{"h_mant_correctivo",type number}},"en-US")
+				in Tipos
+
+	annotation PBI_ResultType = Table
+

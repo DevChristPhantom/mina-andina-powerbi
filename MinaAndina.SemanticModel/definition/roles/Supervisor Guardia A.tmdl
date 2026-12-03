@@ -1,0 +1,7 @@
+role 'Supervisor Guardia A'
+	modelPermission: read
+
+	tablePermission dim_operador = dim_operador[guardia] = "A"
+
+	annotation PBI_Id = 50d3b69b2f7341d09f9df50b09ba468b
+

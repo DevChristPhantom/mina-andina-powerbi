@@ -1,0 +1,11 @@
+table ParametroPrecio
+
+	column Valor
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Valor
+
+	partition ParametroPrecio = m
+		mode: import
+		source = #table(type table [Valor=number],List.Transform({350..600},each {Number.From(_)/100}))
+

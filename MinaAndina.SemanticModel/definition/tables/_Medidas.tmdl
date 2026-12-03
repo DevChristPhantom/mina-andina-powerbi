@@ -1,0 +1,260 @@
+table _Medidas
+
+	measure Toneladas = SUM(fact_ciclos_acarreo[toneladas])
+		formatString: #,0
+		displayFolder: 01 Acarreo
+
+	measure 'Toneladas mineral' = CALCULATE([Toneladas],dim_frente[material] = "Mineral")
+		formatString: #,0
+		displayFolder: 01 Acarreo
+
+	measure 'Toneladas desmonte' = CALCULATE([Toneladas],dim_frente[material] = "Desmonte")
+		formatString: #,0
+		displayFolder: 01 Acarreo
+
+	measure 'Ratio de desbroce' = DIVIDE([Toneladas desmonte],[Toneladas mineral])
+		formatString: 0.00
+		displayFolder: 01 Acarreo
+
+	measure 'Ley media ponderada' =
+			VAR Mineral = CALCULATETABLE(fact_ciclos_acarreo,dim_destino[destino] = "Chancadora primaria")
+			RETURN DIVIDE(SUMX(Mineral,fact_ciclos_acarreo[toneladas]*fact_ciclos_acarreo[ley_cu_pct]),SUMX(Mineral,fact_ciclos_acarreo[toneladas]))
+		formatString: 0.000
+		displayFolder: 01 Acarreo
+
+	measure Ciclos = COUNTROWS(fact_ciclos_acarreo)
+		formatString: #,0
+		displayFolder: 01 Acarreo
+
+	measure 'Tiempo de ciclo promedio (min)' = AVERAGE(fact_ciclos_acarreo[min_ciclo])
+		formatString: 0.0
+		displayFolder: 01 Acarreo
+
+	measure 'Tiempo de ciclo P90 (min)' = PERCENTILEX.INC(fact_ciclos_acarreo,fact_ciclos_acarreo[min_ciclo],0.9)
+		formatString: 0.0
+		displayFolder: 01 Acarreo
+
+	measure 'Combustible por tonelada (L/t)' = DIVIDE(SUM(fact_ciclos_acarreo[combustible_l]),[Toneladas])
+		formatString: 0.00
+		displayFolder: 01 Acarreo
+
+	measure 'Toneladas promedio 7 días' =
+			VAR Ventana = DATESINPERIOD(Calendario[Fecha],MAX(Calendario[Fecha]),-7,DAY)
+			RETURN AVERAGEX(Ventana,[Toneladas])
+		formatString: #,0
+		displayFolder: 01 Acarreo
+
+	measure 'Horas calendario' = COUNTROWS(fact_tiempos_equipo)*12
+		formatString: #,0
+		displayFolder: 02 Flota
+
+	measure 'Horas operativas' = SUM(fact_tiempos_equipo[h_operativas])
+		formatString: #,0.0
+		displayFolder: 02 Flota
+
+	measure 'Horas disponibles' =
+			VAR CalendarioH = [Horas calendario]
+			RETURN CalendarioH-SUM(fact_tiempos_equipo[h_mant_programado])-SUM(fact_tiempos_equipo[h_mant_correctivo])
+		formatString: #,0.0
+		displayFolder: 02 Flota
+
+	measure 'Disponibilidad física' = DIVIDE([Horas disponibles],[Horas calendario])
+		formatString: 0.0%
+		displayFolder: 02 Flota
+
+	measure Utilización = DIVIDE([Horas operativas],[Horas disponibles])
+		formatString: 0.0%
+		displayFolder: 02 Flota
+
+	measure 'Productividad (t/h operativa)' = DIVIDE([Toneladas],[Horas operativas])
+		formatString: #,0.0
+		displayFolder: 02 Flota
+
+	measure 'Productividad nominal' = SELECTEDVALUE(ParametroProductividad[Valor],600)
+		formatString: #,0
+		displayFolder: 02 Flota
+
+	measure Rendimiento = DIVIDE([Productividad (t/h operativa)],[Productividad nominal])
+		formatString: 0.0%
+		displayFolder: 02 Flota
+
+	measure 'Índice OEE minero' = [Disponibilidad física]*[Utilización]*[Rendimiento]
+		formatString: 0.0%
+		displayFolder: 02 Flota
+
+	measure 'Camión crítico' = MINX(TOPN(1,FILTER(ALL(dim_equipo),dim_equipo[tipo]="Camión"),[Disponibilidad física],ASC),dim_equipo[codigo])
+		formatString: @
+		displayFolder: 02 Flota
+
+	measure 'Número de fallas' = COUNTROWS(fact_fallas)
+		formatString: #,0
+		displayFolder: 03 Confiabilidad
+
+	measure 'MTBF (h)' = DIVIDE([Horas operativas],[Número de fallas])
+		formatString: #,0.0
+		displayFolder: 03 Confiabilidad
+
+	measure 'MTTR (h)' = DIVIDE(SUM(fact_fallas[duracion_h]),[Número de fallas])
+		formatString: 0.0
+		displayFolder: 03 Confiabilidad
+
+	measure 'Horas de correctivo por sistema' = SUM(fact_fallas[duracion_h])
+		formatString: #,0.0
+		displayFolder: 03 Confiabilidad
+
+	measure '% acumulado Pareto' =
+			VAR HorasActual = [Horas de correctivo por sistema]
+			VAR Sistemas = ADDCOLUMNS(ALLSELECTED(fact_fallas[sistema]),"@Horas",[Horas de correctivo por sistema])
+			RETURN DIVIDE(SUMX(FILTER(Sistemas,[@Horas]>=HorasActual),[@Horas]),SUMX(Sistemas,[@Horas]))
+		formatString: 0.0%
+		displayFolder: 03 Confiabilidad
+
+	measure 'Clase ABC' =
+			VAR Acumulado = [% acumulado Pareto]
+			RETURN SWITCH(TRUE(),Acumulado<=0.8,"A",Acumulado<=0.95,"B","C")
+		formatString: @
+		displayFolder: 03 Confiabilidad
+
+	measure 'Cu fino (t)' = SUM(planta_concentradora[cu_fino_t])
+		formatString: #,0.0
+		displayFolder: 04 Planta y plan
+
+	measure 'Ley de cabeza ponderada' = DIVIDE(SUMX(planta_concentradora,planta_concentradora[tonelaje_procesado_t]*planta_concentradora[ley_cabeza_cu_pct]),SUM(planta_concentradora[tonelaje_procesado_t]))
+		formatString: 0.000
+		displayFolder: 04 Planta y plan
+
+	measure 'Recuperación ponderada' =
+			VAR CobreContenido = SUMX(planta_concentradora,planta_concentradora[tonelaje_procesado_t]*planta_concentradora[ley_cabeza_cu_pct]/100)
+			RETURN DIVIDE([Cu fino (t)],CobreContenido)
+		formatString: 0.0%
+		displayFolder: 04 Planta y plan
+
+	measure 'Plan mineral (t)' =
+			VAR Dias = VALUES(Calendario[Fecha])
+			RETURN SUMX(Dias,VAR Dia = Calendario[Fecha] VAR Mes = DATE(YEAR(Dia),MONTH(Dia),1) VAR TotalMes = LOOKUPVALUE(plan_mensual[mineral_t],plan_mensual[mes],Mes) RETURN DIVIDE(TotalMes,DAY(EOMONTH(Dia,0))))
+		formatString: #,0.0
+		displayFolder: 04 Planta y plan
+
+	measure 'Plan desmonte (t)' =
+			VAR Dias = VALUES(Calendario[Fecha])
+			RETURN SUMX(Dias,VAR Dia = Calendario[Fecha] VAR Mes = DATE(YEAR(Dia),MONTH(Dia),1) VAR TotalMes = LOOKUPVALUE(plan_mensual[desmonte_t],plan_mensual[mes],Mes) RETURN DIVIDE(TotalMes,DAY(EOMONTH(Dia,0))))
+		formatString: #,0.0
+		displayFolder: 04 Planta y plan
+
+	measure 'Plan Cu fino (t)' =
+			VAR Dias = VALUES(Calendario[Fecha])
+			RETURN SUMX(Dias,VAR Dia = Calendario[Fecha] VAR Mes = DATE(YEAR(Dia),MONTH(Dia),1) VAR TotalMes = LOOKUPVALUE(plan_mensual[cu_fino_t],plan_mensual[mes],Mes) RETURN DIVIDE(TotalMes,DAY(EOMONTH(Dia,0))))
+		formatString: #,0.0
+		displayFolder: 04 Planta y plan
+
+	measure '% cumplimiento mineral' = DIVIDE([Toneladas mineral],[Plan mineral (t)])
+		formatString: 0.0%
+		displayFolder: 04 Planta y plan
+
+	measure '% cumplimiento Cu fino' = DIVIDE([Cu fino (t)],[Plan Cu fino (t)])
+		formatString: 0.0%
+		displayFolder: 04 Planta y plan
+
+	measure 'Brecha Cu fino (t)' = [Cu fino (t)]-[Plan Cu fino (t)]
+		formatString: #,0.0
+		displayFolder: 04 Planta y plan
+
+	measure 'Cu fino MTD' = TOTALMTD([Cu fino (t)],Calendario[Fecha])
+		formatString: #,0.0
+		displayFolder: 04 Planta y plan
+
+	measure 'Cu fino YTD' = TOTALYTD([Cu fino (t)],Calendario[Fecha])
+		formatString: #,0.0
+		displayFolder: 04 Planta y plan
+
+	measure 'Cu fino mes anterior' = CALCULATE([Cu fino (t)],DATEADD(Calendario[Fecha],-1,MONTH))
+		formatString: #,0.0
+		displayFolder: 04 Planta y plan
+
+	measure 'Var % vs mes anterior' = DIVIDE([Cu fino (t)]-[Cu fino mes anterior],[Cu fino mes anterior])
+		formatString: 0.0%
+		displayFolder: 04 Planta y plan
+
+	measure 'Precio del cobre' = SELECTEDVALUE(ParametroPrecio[Valor],4.5)
+		formatString: 0.00
+		displayFolder: 04 Planta y plan
+
+	measure 'Ingreso estimado (US$)' = [Cu fino (t)]*2204.62*[Precio del cobre]
+		formatString: $#,0
+		displayFolder: 04 Planta y plan
+
+	measure 'Horas hombre' =
+			VAR Dias = VALUES(Calendario[Fecha])
+			RETURN SUMX(Dias,VAR Dia=Calendario[Fecha] VAR Mes=DATE(YEAR(Dia),MONTH(Dia),1) VAR TotalMes=LOOKUPVALUE(horas_hombre_mensual[horas_hombre],horas_hombre_mensual[mes],Mes) RETURN DIVIDE(TotalMes,DAY(EOMONTH(Dia,0))))
+		formatString: #,0
+		displayFolder: 05 Seguridad
+
+	measure 'Accidentes incapacitantes' = CALCULATE(COUNTROWS(fact_incidentes),fact_incidentes[tipo]="Accidente incapacitante")
+		formatString: #,0
+		displayFolder: 05 Seguridad
+
+	measure 'Días perdidos' = SUM(fact_incidentes[dias_perdidos])
+		formatString: #,0
+		displayFolder: 05 Seguridad
+
+	measure 'Índice de frecuencia (IF)' = DIVIDE([Accidentes incapacitantes]*1000000,[Horas hombre])
+		formatString: 0.00
+		displayFolder: 05 Seguridad
+
+	measure 'Índice de severidad (IS)' = DIVIDE([Días perdidos]*1000000,[Horas hombre])
+		formatString: 0.00
+		displayFolder: 05 Seguridad
+
+	measure 'Índice de accidentabilidad (IA)' = DIVIDE([Índice de frecuencia (IF)]*[Índice de severidad (IS)],1000)
+		formatString: 0.00
+		displayFolder: 05 Seguridad
+
+	measure 'Días sin accidente incapacitante' = VAR Ultima=MAX(Calendario[Fecha]) VAR Accidente=CALCULATE(MAX(fact_incidentes[fecha]),REMOVEFILTERS(Calendario),fact_incidentes[tipo]="Accidente incapacitante",fact_incidentes[fecha]<=Ultima) RETURN DATEDIFF(COALESCE(Accidente,DATE(2025,12,31)),Ultima,DAY)
+		formatString: #,0
+		displayFolder: 05 Seguridad
+
+	measure 'Días con alerta' = CALCULATE(COUNTROWS(fact_telemetria_diaria),fact_telemetria_diaria[n_alertas]>0)
+		formatString: #,0
+		displayFolder: 06 Predictivo
+
+	measure 'Fallas elegibles' = CALCULATE([Número de fallas],fact_fallas[sistema] IN {"Motor","Transmisión","Neumáticos"})
+		formatString: #,0
+		displayFolder: 06 Predictivo
+
+	measure 'Fallas anticipadas' = VAR Elegibles=FILTER(fact_fallas,fact_fallas[sistema] IN {"Motor","Transmisión","Neumáticos"}) RETURN SUMX(Elegibles,VAR Equipo=fact_fallas[equipo_id] VAR Dia=DATE(YEAR(fact_fallas[inicio]),MONTH(fact_fallas[inicio]),DAY(fact_fallas[inicio])) VAR Alertas=CALCULATE(COUNTROWS(fact_telemetria_diaria),REMOVEFILTERS(Calendario),fact_telemetria_diaria[equipo_id]=Equipo,fact_telemetria_diaria[fecha]>=Dia-3,fact_telemetria_diaria[fecha]<=Dia,fact_telemetria_diaria[n_alertas]>0) RETURN IF(Alertas>0,1,0))
+		formatString: #,0
+		displayFolder: 06 Predictivo
+
+	measure '% fallas anticipadas' = DIVIDE([Fallas anticipadas],[Fallas elegibles])
+		formatString: 0.0%
+		displayFolder: 06 Predictivo
+
+	measure 'Alertas confirmadas' = VAR Alertas=FILTER(fact_telemetria_diaria,fact_telemetria_diaria[n_alertas]>0) RETURN SUMX(Alertas,VAR Equipo=fact_telemetria_diaria[equipo_id] VAR Dia=fact_telemetria_diaria[fecha] VAR Fallas=CALCULATE(COUNTROWS(fact_fallas),REMOVEFILTERS(Calendario),fact_fallas[equipo_id]=Equipo,fact_fallas[inicio]>=Dia,fact_fallas[inicio]<Dia+4) RETURN IF(Fallas>0,1,0))
+		formatString: #,0
+		displayFolder: 06 Predictivo
+
+	measure 'Precisión de alertas' = DIVIDE([Alertas confirmadas],[Días con alerta])
+		formatString: 0.0%
+		displayFolder: 06 Predictivo
+
+	measure 'Falsas alarmas' = [Días con alerta]-[Alertas confirmadas]
+		formatString: #,0
+		displayFolder: 06 Predictivo
+
+	measure 'Color disponibilidad' = SWITCH(TRUE(),[Disponibilidad física]>=0.9,"#198C64",[Disponibilidad física]>=0.85,"#D9A441","#C75050")
+		formatString: @
+		displayFolder: 02 Flota
+
+	measure 'Color cumplimiento' = SWITCH(TRUE(),[% cumplimiento Cu fino]>=1,"#198C64",[% cumplimiento Cu fino]>=0.95,"#D9A441","#C75050")
+		formatString: @
+		displayFolder: 04 Planta y plan
+
+	column Marcador
+		dataType: int64
+		isHidden
+		sourceColumn: Marcador
+
+	partition _Medidas = m
+		mode: import
+		source = #table(type table [Marcador=Int64.Type],{{1}})
+

@@ -1,0 +1,13 @@
+table dim_guardia
+	lineageTag: fe81b3aa-a9cc-4366-8c0c-0301b2d36ac4
+
+	column guardia
+		dataType: string
+		lineageTag: 877c299a-c4d2-4ce3-9a7c-f7eeb6a16be9
+		summarizeBy: none
+		sourceColumn: guardia
+
+	partition dim_guardia = m
+		mode: import
+		source = #table(type table [guardia=text],{{"A"},{"B"},{"C"}})
+

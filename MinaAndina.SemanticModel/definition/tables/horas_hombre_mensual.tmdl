@@ -1,0 +1,29 @@
+table horas_hombre_mensual
+	lineageTag: ef20b020-85b2-444e-94d3-f7a6180cdef1
+
+	column mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cc0cd815-8ac4-4e35-89bb-812fd7ae63f2
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column horas_hombre
+		dataType: int64
+		lineageTag: 4a09f407-a1d0-44fe-9a8a-7d2840c27d70
+		summarizeBy: none
+		sourceColumn: horas_hombre
+
+	partition horas_hombre_mensual = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "horas_hombre_mensual.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Tipos=Table.TransformColumnTypes(Enc,{{"mes",type date},{"horas_hombre",Int64.Type}},"en-US")
+				in Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,36 @@
+table 'Inteligencia de tiempo'
+	lineageTag: b15ad699-402e-4afe-8d8a-170837c6d72a
+
+	calculationGroup
+		precedence: 1
+
+		calculationItem Actual = SELECTEDMEASURE()
+
+		calculationItem MTD = CALCULATE(SELECTEDMEASURE(),DATESMTD(Calendario[Fecha]))
+
+		calculationItem YTD = CALCULATE(SELECTEDMEASURE(),DATESYTD(Calendario[Fecha]))
+
+		calculationItem 'Mes anterior' = CALCULATE(SELECTEDMEASURE(),DATEADD(Calendario[Fecha],-1,MONTH))
+
+		calculationItem 'Var %' =
+				VAR Anterior = CALCULATE(SELECTEDMEASURE(),DATEADD(Calendario[Fecha],-1,MONTH))
+				RETURN DIVIDE(SELECTEDMEASURE()-Anterior,Anterior)
+
+			formatStringDefinition = "0.0%"
+
+	column 'Inteligencia de tiempo'
+		dataType: string
+		lineageTag: 9ed19103-1bc3-4a34-b5a4-6e3eed45704f
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: 6887f38f-654c-4b76-97d0-71c4353e502d
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+	partition 'Inteligencia de tiempo' = calculationGroup
+

@@ -1,0 +1,54 @@
+table planta_concentradora
+	lineageTag: 88fd89a0-8cfb-4921-9131-cfde9d637e38
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 34da8aad-4358-4cd3-9fd1-738dcb95d992
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tonelaje_procesado_t
+		dataType: double
+		lineageTag: fc48c6a0-f1de-40d3-867f-fcb0ed868d7a
+		summarizeBy: none
+		sourceColumn: tonelaje_procesado_t
+
+	column ley_cabeza_cu_pct
+		dataType: double
+		lineageTag: 969e9d5c-b9cc-4e1a-acbb-7322b87a7b01
+		summarizeBy: none
+		sourceColumn: ley_cabeza_cu_pct
+
+	column recuperacion_pct
+		dataType: double
+		lineageTag: 07eda058-6841-4788-afad-565b2df78a8b
+		summarizeBy: none
+		sourceColumn: recuperacion_pct
+
+	column cu_fino_t
+		dataType: double
+		lineageTag: e36d5702-68f9-4dd0-b239-b93fbc15a5cc
+		summarizeBy: none
+		sourceColumn: cu_fino_t
+
+	column horas_operacion_molino
+		dataType: double
+		lineageTag: 746370b9-2e11-4e30-81c6-52290dd2e5ce
+		summarizeBy: none
+		sourceColumn: horas_operacion_molino
+
+	partition planta_concentradora = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "planta_concentradora.csv"),[Delimiter=";",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Ren=Table.RenameColumns(Enc,{{"Fecha","fecha"},{"Tonelaje procesado (t)","tonelaje_procesado_t"},{"Ley cabeza Cu (%)","ley_cabeza_cu_pct"},{"Recuperación (%)","recuperacion_pct"},{"Cu fino (t)","cu_fino_t"},{"Horas operación molino","horas_operacion_molino"}}),
+				Tipos=Table.TransformColumnTypes(Ren,{{"fecha",type date},{"tonelaje_procesado_t",type number},{"ley_cabeza_cu_pct",type number},{"recuperacion_pct",type number},{"cu_fino_t",type number},{"horas_operacion_molino",type number}},"es-ES")
+				in Tipos
+
+	annotation PBI_ResultType = Table
+

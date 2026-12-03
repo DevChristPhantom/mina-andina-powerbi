@@ -1,0 +1,53 @@
+table plan_mensual
+	lineageTag: d6e0d09c-5424-4a92-bd7c-f9f8ffb531a0
+
+	column mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 163d61df-ca00-42bd-a3fa-444aac147114
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column mineral_t
+		dataType: double
+		lineageTag: 2a4f808c-e67c-404c-964d-c08a83f8b9a8
+		summarizeBy: none
+		sourceColumn: mineral_t
+
+	column desmonte_t
+		dataType: double
+		lineageTag: c6c13be3-9bfb-444a-b39e-989b6ad08f0a
+		summarizeBy: none
+		sourceColumn: desmonte_t
+
+	column ley_cu_pct
+		dataType: double
+		lineageTag: 2bd09beb-6e8b-4c3c-bcb7-3a6c4b40c1df
+		summarizeBy: none
+		sourceColumn: ley_cu_pct
+
+	column cu_fino_t
+		dataType: double
+		lineageTag: 0eb7c591-fbde-487d-9d8d-087cdface016
+		summarizeBy: none
+		sourceColumn: cu_fino_t
+
+	partition plan_mensual = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "plan_mensual.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Unpivot=Table.UnpivotOtherColumns(Enc,{"Concepto"},"MesTexto","Valor"),
+				Meses={"Ene-26","Feb-26","Mar-26","Abr-26","May-26","Jun-26"},
+				Fecha=Table.AddColumn(Unpivot,"mes",each #date(2026,List.PositionOf(Meses,[MesTexto])+1,1),type date),
+				ValorNum=Table.TransformColumns(Fecha,{{"Valor",each Number.FromText(_,"en-US"),type number}}),
+				SinTexto=Table.RemoveColumns(ValorNum,{"MesTexto"}),
+				Pivot=Table.Pivot(SinTexto,List.Distinct(SinTexto[Concepto]),"Concepto","Valor",List.Sum),
+				Ren=Table.RenameColumns(Pivot,{{"Mineral (t)","mineral_t"},{"Desmonte (t)","desmonte_t"},{"Ley Cu (%)","ley_cu_pct"},{"Cu fino (t)","cu_fino_t"}})
+				in Ren
+
+	annotation PBI_ResultType = Table
+

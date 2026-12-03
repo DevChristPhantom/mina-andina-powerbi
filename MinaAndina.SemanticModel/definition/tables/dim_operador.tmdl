@@ -1,0 +1,39 @@
+table dim_operador
+	lineageTag: a879fc7c-44c5-44fb-a79f-6322eeb90d2b
+
+	column operador_id
+		dataType: int64
+		lineageTag: 318a05ec-5c53-4e71-87b7-8e0160008a1e
+		summarizeBy: none
+		sourceColumn: operador_id
+
+	column codigo_operador
+		dataType: string
+		lineageTag: ad9f23fc-3a1d-4f8f-a8ce-145e3815556b
+		summarizeBy: none
+		sourceColumn: codigo_operador
+
+	column guardia
+		dataType: string
+		lineageTag: acce6271-57f8-4f3b-a34c-f6d292a795fc
+		summarizeBy: none
+		sourceColumn: guardia
+
+	column experiencia_anios
+		dataType: int64
+		lineageTag: cb331f2c-7b39-4fbf-b7b4-8c8d3aec6135
+		summarizeBy: none
+		sourceColumn: experiencia_anios
+
+	partition dim_operador = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "dim_operador.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Tipos=Table.TransformColumnTypes(Enc,{{"operador_id",Int64.Type},{"codigo_operador",type text},{"guardia",type text},{"experiencia_anios",Int64.Type}},"en-US"),
+				ConDesconocido=Table.InsertRows(Tipos,0,{[operador_id=0,codigo_operador="Sin operador",guardia=null,experiencia_anios=null]})
+				in ConDesconocido
+
+	annotation PBI_ResultType = Table
+

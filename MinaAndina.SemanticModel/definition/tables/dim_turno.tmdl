@@ -1,0 +1,13 @@
+table dim_turno
+	lineageTag: cf712630-8728-4f19-8f58-ae8c0a1bbd4a
+
+	column turno
+		dataType: string
+		lineageTag: 664d4283-b9d0-431d-a2db-b547526b42c6
+		summarizeBy: none
+		sourceColumn: turno
+
+	partition dim_turno = m
+		mode: import
+		source = #table(type table [turno=text],{{"Día"},{"Noche"}})
+

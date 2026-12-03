@@ -1,0 +1,38 @@
+table dim_destino
+	lineageTag: 21bcee31-d80d-440c-b62c-f3fef65df98b
+
+	column destino_id
+		dataType: int64
+		lineageTag: ae72c307-9b96-43e3-af25-f4c709d09191
+		summarizeBy: none
+		sourceColumn: destino_id
+
+	column destino
+		dataType: string
+		lineageTag: 58dccdd8-794f-442a-9d8e-0b52b89ae990
+		summarizeBy: none
+		sourceColumn: destino
+
+	column material
+		dataType: string
+		lineageTag: 291d1286-f6ae-45c0-86fe-0879619e2bee
+		summarizeBy: none
+		sourceColumn: material
+
+	column distancia_km
+		dataType: double
+		lineageTag: b5b7fa43-a1e8-4dda-b61f-537bb25b01b9
+		summarizeBy: none
+		sourceColumn: distancia_km
+
+	partition dim_destino = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "dim_destino.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Tipos=Table.TransformColumnTypes(Enc,{{"destino_id",Int64.Type},{"destino",type text},{"material",type text},{"distancia_km",type number}},"en-US")
+				in Tipos
+
+	annotation PBI_ResultType = Table
+

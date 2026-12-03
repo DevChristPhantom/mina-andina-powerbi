@@ -1,0 +1,44 @@
+table dim_frente
+	lineageTag: fa7c2023-b35b-4b15-828c-4a0a90394552
+
+	column frente_id
+		dataType: int64
+		lineageTag: 6bc8a82e-ee77-41e9-9919-95eb45ee357a
+		summarizeBy: none
+		sourceColumn: frente_id
+
+	column frente
+		dataType: string
+		lineageTag: 46a1d733-958d-424b-b33f-2a20e3d01b2c
+		summarizeBy: none
+		sourceColumn: frente
+
+	column fase
+		dataType: string
+		lineageTag: 0b1a9180-44e0-49fa-a930-26142fc8c4d5
+		summarizeBy: none
+		sourceColumn: fase
+
+	column material
+		dataType: string
+		lineageTag: 45ee8a88-47d1-45b2-882e-292f2c03d26a
+		summarizeBy: none
+		sourceColumn: material
+
+	column ley_media_cu_pct
+		dataType: double
+		lineageTag: 4d21c3c9-2556-4125-bc35-ec902b77370b
+		summarizeBy: none
+		sourceColumn: ley_media_cu_pct
+
+	partition dim_frente = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "dim_frente.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Tipos=Table.TransformColumnTypes(Enc,{{"frente_id",Int64.Type},{"frente",type text},{"fase",type text},{"material",type text},{"ley_media_cu_pct",type number}},"en-US")
+				in Tipos
+
+	annotation PBI_ResultType = Table
+

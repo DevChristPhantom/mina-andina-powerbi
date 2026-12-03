@@ -1,0 +1,47 @@
+table fact_incidentes
+	lineageTag: d022e8e0-c76e-4b24-b305-2b3f8444998c
+
+	column incidente_id
+		dataType: int64
+		lineageTag: 13e15a23-b85c-4ad8-81f3-40ecf2ea6c39
+		summarizeBy: none
+		sourceColumn: incidente_id
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9676536-2360-4044-91ac-f45238a613ed
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tipo
+		dataType: string
+		lineageTag: 7cad45ff-702c-43b1-bd9c-2836755128da
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column area
+		dataType: string
+		lineageTag: 22b6dd1c-0f61-4b3c-b84e-adf3402617cb
+		summarizeBy: none
+		sourceColumn: area
+
+	column dias_perdidos
+		dataType: int64
+		lineageTag: ff4e9f9d-499b-4bf7-91ac-e32a729ec1c2
+		summarizeBy: none
+		sourceColumn: dias_perdidos
+
+	partition fact_incidentes = m
+		mode: import
+		source =
+				let
+				Origen=Csv.Document(File.Contents(RutaDatos & "fact_incidentes.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				Enc=Table.PromoteHeaders(Origen,[PromoteAllScalars=true]),
+				Tipos=Table.TransformColumnTypes(Enc,{{"incidente_id",Int64.Type},{"fecha",type date},{"tipo",type text},{"area",type text},{"dias_perdidos",Int64.Type}},"en-US")
+				in Tipos
+
+	annotation PBI_ResultType = Table
+

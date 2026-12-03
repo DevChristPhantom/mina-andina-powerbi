@@ -1,0 +1,7 @@
+expression RutaDatos = "C:/Users/ingjo/Downloads/licitacion/powerbi-mina/repo/data/raw/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8729a743-b424-4d77-8e4a-15985f1b76ae
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
