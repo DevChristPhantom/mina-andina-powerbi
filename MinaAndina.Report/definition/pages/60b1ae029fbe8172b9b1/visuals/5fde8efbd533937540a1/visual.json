@@ -10,7 +10,7 @@
     "tabOrder": 9
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "fact_telemetria_diaria"
                     }
                   },
-                  "Property": "Mes"
+                  "Property": "fecha"
                 }
               },
-              "queryRef": "Calendario.Mes",
-              "nativeQueryRef": "Mes",
+              "queryRef": "fact_telemetria_diaria.fecha",
+              "nativeQueryRef": "fecha",
               "active": true
             }
           ]
@@ -42,25 +42,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Fallas elegibles"
+                  "Property": "Temperatura máxima motor (°C)"
                 }
               },
-              "queryRef": "_Medidas.Fallas elegibles",
-              "nativeQueryRef": "Fallas elegibles"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Fallas anticipadas"
-                }
-              },
-              "queryRef": "_Medidas.Fallas anticipadas",
-              "nativeQueryRef": "Fallas anticipadas"
+              "queryRef": "_Medidas.Temperatura máxima motor (°C)",
+              "nativeQueryRef": "Temperatura máxima motor (°C)"
             }
           ]
         }
@@ -72,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendario"
+                    "Entity": "fact_telemetria_diaria"
                   }
                 },
-                "Property": "Mes"
+                "Property": "fecha"
               }
             },
             "direction": "Ascending"
@@ -83,12 +69,73 @@
         ]
       }
     },
+    "objects": {
+      "anomalyDetection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Buscar anomalías 1'"
+                }
+              }
+            },
+            "transform": {
+              "algorithm": "SampleAndDetectAnomaly",
+              "parameters": [
+                {
+                  "Literal": {
+                    "Value": "0.7D"
+                  },
+                  "Name": "Sensitivity"
+                },
+                {
+                  "Literal": {
+                    "Value": "3500L"
+                  },
+                  "Name": "SampleSizePerSeries"
+                }
+              ]
+            },
+            "explainBy": {
+              "exprs": [],
+              "kind": "ExprList"
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Temperatura máxima motor (°C)",
+            "id": "1"
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "e10fc4c9275dd565615b",
+        "name": "4a90ba25de351404dd36",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_telemetria_diaria"
+              }
+            },
+            "Property": "fecha"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "bf39c13540282c7e91b8",
         "field": {
           "Measure": {
             "Expression": {
@@ -96,24 +143,10 @@
                 "Entity": "_Medidas"
               }
             },
-            "Property": "Fallas elegibles"
+            "Property": "Temperatura máxima motor (°C)"
           }
         },
         "type": "Advanced"
-      },
-      {
-        "name": "107ad06a44eea1c9910e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendario"
-              }
-            },
-            "Property": "Mes"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

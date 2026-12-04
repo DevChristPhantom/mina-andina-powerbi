@@ -157,11 +157,6 @@ table fact_ciclos_acarreo
 		summarizeBy: none
 		sourceColumn: fecha_operativa
 
-		variation Variation
-			isDefault
-			relationship: d557d7ad-dbc3-4ed8-8343-b7f380da6c1c
-			defaultHierarchy: LocalDateTable_2dfa8e90-21bb-4825-a00e-a0627a3a8b00.'Jerarquía de fechas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

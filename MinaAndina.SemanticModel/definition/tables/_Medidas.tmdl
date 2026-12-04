@@ -1,106 +1,131 @@
 table _Medidas
+	lineageTag: 53060a2f-6aff-4319-a114-50adf27a3891
 
 	measure Toneladas = SUM(fact_ciclos_acarreo[toneladas])
 		formatString: #,0
 		displayFolder: 01 Acarreo
+		lineageTag: 06fedc7f-a39c-4ed5-adf6-f4f622d6910a
 
 	measure 'Toneladas mineral' = CALCULATE([Toneladas],dim_frente[material] = "Mineral")
 		formatString: #,0
 		displayFolder: 01 Acarreo
+		lineageTag: 52d3d0ff-50ea-43b6-89dc-89003d0c7319
 
 	measure 'Toneladas desmonte' = CALCULATE([Toneladas],dim_frente[material] = "Desmonte")
 		formatString: #,0
 		displayFolder: 01 Acarreo
+		lineageTag: e502c01e-7ba0-41d3-8911-82476b4360ec
 
 	measure 'Ratio de desbroce' = DIVIDE([Toneladas desmonte],[Toneladas mineral])
 		formatString: 0.00
 		displayFolder: 01 Acarreo
+		lineageTag: b5bc7272-6b46-4b3d-9ae6-88511b4f5306
 
 	measure 'Ley media ponderada' =
 			VAR Mineral = CALCULATETABLE(fact_ciclos_acarreo,dim_destino[destino] = "Chancadora primaria")
 			RETURN DIVIDE(SUMX(Mineral,fact_ciclos_acarreo[toneladas]*fact_ciclos_acarreo[ley_cu_pct]),SUMX(Mineral,fact_ciclos_acarreo[toneladas]))
 		formatString: 0.000
 		displayFolder: 01 Acarreo
+		lineageTag: 7850123d-4361-42f4-8478-98d7fd6c14a3
 
 	measure Ciclos = COUNTROWS(fact_ciclos_acarreo)
 		formatString: #,0
 		displayFolder: 01 Acarreo
+		lineageTag: 5b8472dd-0048-4337-849f-f4ac336713ca
 
 	measure 'Tiempo de ciclo promedio (min)' = AVERAGE(fact_ciclos_acarreo[min_ciclo])
 		formatString: 0.0
 		displayFolder: 01 Acarreo
+		lineageTag: 32ea6876-0f88-4471-9146-1c9a12c6d824
 
 	measure 'Tiempo de ciclo P90 (min)' = PERCENTILEX.INC(fact_ciclos_acarreo,fact_ciclos_acarreo[min_ciclo],0.9)
 		formatString: 0.0
 		displayFolder: 01 Acarreo
+		lineageTag: dd957627-c44b-4e32-9caa-0e3d0aee7276
 
 	measure 'Combustible por tonelada (L/t)' = DIVIDE(SUM(fact_ciclos_acarreo[combustible_l]),[Toneladas])
 		formatString: 0.00
 		displayFolder: 01 Acarreo
+		lineageTag: d6b5050e-0a2d-4a8d-a4ef-7494492e27ac
 
 	measure 'Toneladas promedio 7 días' =
 			VAR Ventana = DATESINPERIOD(Calendario[Fecha],MAX(Calendario[Fecha]),-7,DAY)
 			RETURN AVERAGEX(Ventana,[Toneladas])
 		formatString: #,0
 		displayFolder: 01 Acarreo
+		lineageTag: 0692f063-f865-48fa-8fdd-cfb9f74d99be
 
 	measure 'Horas calendario' = COUNTROWS(fact_tiempos_equipo)*12
 		formatString: #,0
 		displayFolder: 02 Flota
+		lineageTag: 36a9de34-9849-4edd-b4e7-ff07493faacb
 
 	measure 'Horas operativas' = SUM(fact_tiempos_equipo[h_operativas])
 		formatString: #,0.0
 		displayFolder: 02 Flota
+		lineageTag: f0333733-00a7-4b1e-8394-cdc16d067321
 
 	measure 'Horas disponibles' =
 			VAR CalendarioH = [Horas calendario]
 			RETURN CalendarioH-SUM(fact_tiempos_equipo[h_mant_programado])-SUM(fact_tiempos_equipo[h_mant_correctivo])
 		formatString: #,0.0
 		displayFolder: 02 Flota
+		lineageTag: 2521524a-c987-45b4-b9c7-4ac06e56f26e
 
 	measure 'Disponibilidad física' = DIVIDE([Horas disponibles],[Horas calendario])
 		formatString: 0.0%
 		displayFolder: 02 Flota
+		lineageTag: a488c30c-914d-4ddc-ae62-33439084070a
 
 	measure Utilización = DIVIDE([Horas operativas],[Horas disponibles])
 		formatString: 0.0%
 		displayFolder: 02 Flota
+		lineageTag: 30d2e98e-34e0-4d27-a288-a4cab4592805
 
 	measure 'Productividad (t/h operativa)' = DIVIDE([Toneladas],[Horas operativas])
 		formatString: #,0.0
 		displayFolder: 02 Flota
+		lineageTag: 6b749592-1c92-4497-958c-c90e0b80b616
 
 	measure 'Productividad nominal' = SELECTEDVALUE(ParametroProductividad[Valor],600)
 		formatString: #,0
 		displayFolder: 02 Flota
+		lineageTag: 8df688db-d42a-4c61-8304-81697d5f6cc6
 
 	measure Rendimiento = DIVIDE([Productividad (t/h operativa)],[Productividad nominal])
 		formatString: 0.0%
 		displayFolder: 02 Flota
+		lineageTag: 268d2d56-1d3d-401a-af91-9faf613c5c4c
 
 	measure 'Índice OEE minero' = [Disponibilidad física]*[Utilización]*[Rendimiento]
 		formatString: 0.0%
 		displayFolder: 02 Flota
+		lineageTag: 7b61969b-5df3-49ba-91ad-f44ea36715cc
 
 	measure 'Camión crítico' = MINX(TOPN(1,FILTER(ALL(dim_equipo),dim_equipo[tipo]="Camión"),[Disponibilidad física],ASC),dim_equipo[codigo])
 		formatString: @
 		displayFolder: 02 Flota
+		lineageTag: 068531f1-2857-45c1-b4b1-c93b3ffad8e0
 
 	measure 'Número de fallas' = COUNTROWS(fact_fallas)
 		formatString: #,0
 		displayFolder: 03 Confiabilidad
+		lineageTag: 218b0dc3-9b02-4892-abff-7560a3c43f95
 
 	measure 'MTBF (h)' = DIVIDE([Horas operativas],[Número de fallas])
 		formatString: #,0.0
 		displayFolder: 03 Confiabilidad
+		lineageTag: 3c78b437-862f-4365-888f-db52ce228ffb
 
 	measure 'MTTR (h)' = DIVIDE(SUM(fact_fallas[duracion_h]),[Número de fallas])
 		formatString: 0.0
 		displayFolder: 03 Confiabilidad
+		lineageTag: d60c25c4-3224-4e12-9f6b-55a2b5c93b4d
 
 	measure 'Horas de correctivo por sistema' = SUM(fact_fallas[duracion_h])
 		formatString: #,0.0
 		displayFolder: 03 Confiabilidad
+		lineageTag: 44ebcf32-7a81-4980-acec-aeebd2b8dad8
 
 	measure '% acumulado Pareto' =
 			VAR HorasActual = [Horas de correctivo por sistema]
@@ -108,150 +133,189 @@ table _Medidas
 			RETURN DIVIDE(SUMX(FILTER(Sistemas,[@Horas]>=HorasActual),[@Horas]),SUMX(Sistemas,[@Horas]))
 		formatString: 0.0%
 		displayFolder: 03 Confiabilidad
+		lineageTag: 56c165d4-a8d1-46b4-90bb-f8052a4363c0
 
 	measure 'Clase ABC' =
 			VAR Acumulado = [% acumulado Pareto]
 			RETURN SWITCH(TRUE(),Acumulado<=0.8,"A",Acumulado<=0.95,"B","C")
 		formatString: @
 		displayFolder: 03 Confiabilidad
+		lineageTag: 213b83e6-e08e-4069-944b-0fc5e9e8e42c
 
 	measure 'Cu fino (t)' = SUM(planta_concentradora[cu_fino_t])
 		formatString: #,0.0
 		displayFolder: 04 Planta y plan
+		lineageTag: 861448ad-cc67-42e6-8309-fcad0bfb72f2
 
 	measure 'Ley de cabeza ponderada' = DIVIDE(SUMX(planta_concentradora,planta_concentradora[tonelaje_procesado_t]*planta_concentradora[ley_cabeza_cu_pct]),SUM(planta_concentradora[tonelaje_procesado_t]))
 		formatString: 0.000
 		displayFolder: 04 Planta y plan
+		lineageTag: 8edf51f7-c0a5-4ed5-b6e6-84a63df19ca0
 
 	measure 'Recuperación ponderada' =
 			VAR CobreContenido = SUMX(planta_concentradora,planta_concentradora[tonelaje_procesado_t]*planta_concentradora[ley_cabeza_cu_pct]/100)
 			RETURN DIVIDE([Cu fino (t)],CobreContenido)
 		formatString: 0.0%
 		displayFolder: 04 Planta y plan
+		lineageTag: 55523dff-320b-4d54-95fb-8f8dc0236b83
 
 	measure 'Plan mineral (t)' =
 			VAR Dias = VALUES(Calendario[Fecha])
 			RETURN SUMX(Dias,VAR Dia = Calendario[Fecha] VAR Mes = DATE(YEAR(Dia),MONTH(Dia),1) VAR TotalMes = LOOKUPVALUE(plan_mensual[mineral_t],plan_mensual[mes],Mes) RETURN DIVIDE(TotalMes,DAY(EOMONTH(Dia,0))))
 		formatString: #,0.0
 		displayFolder: 04 Planta y plan
+		lineageTag: 8638ee6b-87c2-4289-bc6d-491c6e5e64c2
 
 	measure 'Plan desmonte (t)' =
 			VAR Dias = VALUES(Calendario[Fecha])
 			RETURN SUMX(Dias,VAR Dia = Calendario[Fecha] VAR Mes = DATE(YEAR(Dia),MONTH(Dia),1) VAR TotalMes = LOOKUPVALUE(plan_mensual[desmonte_t],plan_mensual[mes],Mes) RETURN DIVIDE(TotalMes,DAY(EOMONTH(Dia,0))))
 		formatString: #,0.0
 		displayFolder: 04 Planta y plan
+		lineageTag: 0eab72c1-c394-4aba-a86e-bf8aa9f9847d
 
 	measure 'Plan Cu fino (t)' =
 			VAR Dias = VALUES(Calendario[Fecha])
 			RETURN SUMX(Dias,VAR Dia = Calendario[Fecha] VAR Mes = DATE(YEAR(Dia),MONTH(Dia),1) VAR TotalMes = LOOKUPVALUE(plan_mensual[cu_fino_t],plan_mensual[mes],Mes) RETURN DIVIDE(TotalMes,DAY(EOMONTH(Dia,0))))
 		formatString: #,0.0
 		displayFolder: 04 Planta y plan
+		lineageTag: 5feb2a42-c8ce-4590-94a2-2e95b11b1ea7
 
 	measure '% cumplimiento mineral' = DIVIDE([Toneladas mineral],[Plan mineral (t)])
 		formatString: 0.0%
 		displayFolder: 04 Planta y plan
+		lineageTag: 0c63a20d-db19-4cfd-8ee9-1572253b2ab9
 
 	measure '% cumplimiento Cu fino' = DIVIDE([Cu fino (t)],[Plan Cu fino (t)])
 		formatString: 0.0%
 		displayFolder: 04 Planta y plan
+		lineageTag: 5d7584ba-736f-4e65-bdc7-7dc8e8ee82bd
 
 	measure 'Brecha Cu fino (t)' = [Cu fino (t)]-[Plan Cu fino (t)]
 		formatString: #,0.0
 		displayFolder: 04 Planta y plan
+		lineageTag: 05c199f5-572a-4b7d-808d-8cd679f308f7
 
 	measure 'Cu fino MTD' = TOTALMTD([Cu fino (t)],Calendario[Fecha])
 		formatString: #,0.0
 		displayFolder: 04 Planta y plan
+		lineageTag: bc5410b6-317e-472e-bf03-d323c97aa4ac
 
 	measure 'Cu fino YTD' = TOTALYTD([Cu fino (t)],Calendario[Fecha])
 		formatString: #,0.0
 		displayFolder: 04 Planta y plan
+		lineageTag: 29b3e471-eedd-40f3-a456-564c98ddb565
 
 	measure 'Cu fino mes anterior' = CALCULATE([Cu fino (t)],DATEADD(Calendario[Fecha],-1,MONTH))
 		formatString: #,0.0
 		displayFolder: 04 Planta y plan
+		lineageTag: 350f5cb5-ae57-4ef6-ae48-171dca808ff8
 
 	measure 'Var % vs mes anterior' = DIVIDE([Cu fino (t)]-[Cu fino mes anterior],[Cu fino mes anterior])
 		formatString: 0.0%
 		displayFolder: 04 Planta y plan
+		lineageTag: b0164a3e-6266-4a09-99c0-3a7659d31c92
 
 	measure 'Precio del cobre' = SELECTEDVALUE(ParametroPrecio[Valor],4.5)
 		formatString: 0.00
 		displayFolder: 04 Planta y plan
+		lineageTag: a7aba6da-860b-407e-b395-64be9ef396b2
 
 	measure 'Ingreso estimado (US$)' = [Cu fino (t)]*2204.62*[Precio del cobre]
 		formatString: $#,0
 		displayFolder: 04 Planta y plan
+		lineageTag: 1ef69943-1b28-4e38-9a75-5b8d902399c6
 
 	measure 'Horas hombre' =
 			VAR Dias = VALUES(Calendario[Fecha])
 			RETURN SUMX(Dias,VAR Dia=Calendario[Fecha] VAR Mes=DATE(YEAR(Dia),MONTH(Dia),1) VAR TotalMes=LOOKUPVALUE(horas_hombre_mensual[horas_hombre],horas_hombre_mensual[mes],Mes) RETURN DIVIDE(TotalMes,DAY(EOMONTH(Dia,0))))
 		formatString: #,0
 		displayFolder: 05 Seguridad
+		lineageTag: b396e74d-0464-43e1-807d-51e518256b99
 
 	measure 'Accidentes incapacitantes' = CALCULATE(COUNTROWS(fact_incidentes),fact_incidentes[tipo]="Accidente incapacitante")
 		formatString: #,0
 		displayFolder: 05 Seguridad
+		lineageTag: 40eaf0f0-6a79-470a-b370-4b4757488291
 
 	measure 'Días perdidos' = SUM(fact_incidentes[dias_perdidos])
 		formatString: #,0
 		displayFolder: 05 Seguridad
+		lineageTag: 5f4d498a-d54a-43a7-836d-fb841eb7aba9
 
 	measure 'Índice de frecuencia (IF)' = DIVIDE([Accidentes incapacitantes]*1000000,[Horas hombre])
 		formatString: 0.00
 		displayFolder: 05 Seguridad
+		lineageTag: a1d77644-9171-4c0b-a8ff-33a0e6680ed1
 
 	measure 'Índice de severidad (IS)' = DIVIDE([Días perdidos]*1000000,[Horas hombre])
 		formatString: 0.00
 		displayFolder: 05 Seguridad
+		lineageTag: f6e03010-41f9-4149-991a-df0add64106a
 
 	measure 'Índice de accidentabilidad (IA)' = DIVIDE([Índice de frecuencia (IF)]*[Índice de severidad (IS)],1000)
 		formatString: 0.00
 		displayFolder: 05 Seguridad
+		lineageTag: 013af915-3d9c-491f-adcb-c2d894880911
 
 	measure 'Días sin accidente incapacitante' = VAR Ultima=MAX(Calendario[Fecha]) VAR Accidente=CALCULATE(MAX(fact_incidentes[fecha]),REMOVEFILTERS(Calendario),fact_incidentes[tipo]="Accidente incapacitante",fact_incidentes[fecha]<=Ultima) RETURN DATEDIFF(COALESCE(Accidente,DATE(2025,12,31)),Ultima,DAY)
 		formatString: #,0
 		displayFolder: 05 Seguridad
+		lineageTag: ce02143f-40f5-40a3-9775-c95868ac9578
 
 	measure 'Días con alerta' = CALCULATE(COUNTROWS(fact_telemetria_diaria),fact_telemetria_diaria[n_alertas]>0)
 		formatString: #,0
 		displayFolder: 06 Predictivo
+		lineageTag: bf752f79-e605-4184-9e97-c30c0992198e
 
 	measure 'Fallas elegibles' = CALCULATE([Número de fallas],fact_fallas[sistema] IN {"Motor","Transmisión","Neumáticos"})
 		formatString: #,0
 		displayFolder: 06 Predictivo
+		lineageTag: 7c3bb624-9b8e-4a29-9e4c-3f2de671430d
 
 	measure 'Fallas anticipadas' = VAR Elegibles=FILTER(fact_fallas,fact_fallas[sistema] IN {"Motor","Transmisión","Neumáticos"}) RETURN SUMX(Elegibles,VAR Equipo=fact_fallas[equipo_id] VAR Dia=DATE(YEAR(fact_fallas[inicio]),MONTH(fact_fallas[inicio]),DAY(fact_fallas[inicio])) VAR Alertas=CALCULATE(COUNTROWS(fact_telemetria_diaria),REMOVEFILTERS(Calendario),fact_telemetria_diaria[equipo_id]=Equipo,fact_telemetria_diaria[fecha]>=Dia-3,fact_telemetria_diaria[fecha]<=Dia,fact_telemetria_diaria[n_alertas]>0) RETURN IF(Alertas>0,1,0))
 		formatString: #,0
 		displayFolder: 06 Predictivo
+		lineageTag: 0ff93522-c375-4e6b-9c4d-23e6954d0385
 
 	measure '% fallas anticipadas' = DIVIDE([Fallas anticipadas],[Fallas elegibles])
 		formatString: 0.0%
 		displayFolder: 06 Predictivo
+		lineageTag: b5478347-eebc-426b-8ca9-19679e2f1d2c
 
 	measure 'Alertas confirmadas' = VAR Alertas=FILTER(fact_telemetria_diaria,fact_telemetria_diaria[n_alertas]>0) RETURN SUMX(Alertas,VAR Equipo=fact_telemetria_diaria[equipo_id] VAR Dia=fact_telemetria_diaria[fecha] VAR Fallas=CALCULATE(COUNTROWS(fact_fallas),REMOVEFILTERS(Calendario),fact_fallas[equipo_id]=Equipo,fact_fallas[inicio]>=Dia,fact_fallas[inicio]<Dia+4) RETURN IF(Fallas>0,1,0))
 		formatString: #,0
 		displayFolder: 06 Predictivo
+		lineageTag: d021c412-b3fe-4a3e-bede-14148216c0cb
 
 	measure 'Precisión de alertas' = DIVIDE([Alertas confirmadas],[Días con alerta])
 		formatString: 0.0%
 		displayFolder: 06 Predictivo
+		lineageTag: 1a2123d6-9854-4df3-ba4b-037679ddefe0
 
 	measure 'Falsas alarmas' = [Días con alerta]-[Alertas confirmadas]
 		formatString: #,0
 		displayFolder: 06 Predictivo
+		lineageTag: 7294a286-9f8e-4b75-bc85-4f437c130886
 
 	measure 'Color disponibilidad' = SWITCH(TRUE(),[Disponibilidad física]>=0.9,"#198C64",[Disponibilidad física]>=0.85,"#D9A441","#C75050")
 		formatString: @
 		displayFolder: 02 Flota
+		lineageTag: 1e0e8e1e-c4e6-4d10-9142-61f6848fd06f
 
 	measure 'Color cumplimiento' = SWITCH(TRUE(),[% cumplimiento Cu fino]>=1,"#198C64",[% cumplimiento Cu fino]>=0.95,"#D9A441","#C75050")
 		formatString: @
 		displayFolder: 04 Planta y plan
+		lineageTag: e39ec7c8-754e-4cf6-bd10-48b57da74bc7
+
+	measure 'Temperatura máxima motor (°C)' = MAX(fact_telemetria_diaria[temp_motor_max_c])
+		formatString: 0.0
+		displayFolder: 06 Predictivo
+		lineageTag: fc2e48cd-f6d9-4c8d-bbe0-c6b14d75f318
 
 	column Marcador
 		dataType: int64
 		isHidden
+		lineageTag: 212a933e-20fe-4c8d-8a20-15525d73f01d
 		sourceColumn: Marcador
 
 	partition _Medidas = m

@@ -115,6 +115,20 @@
           }
         },
         "type": "Categorical"
+      },
+      {
+        "name": "e885b4ee02c8020bc9ab",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Utilización"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

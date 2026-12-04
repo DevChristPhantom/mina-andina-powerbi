@@ -88,6 +88,14 @@ Se calcula en el contexto de fechas y dimensiones seleccionado en el informe.
 
 ## 02 Flota
 
+### Temperatura máxima motor (°C)
+
+```dax
+Temperatura máxima motor (°C) = MAX(fact_telemetria_diaria[temp_motor_max_c])
+```
+
+Se usa en la serie diaria de Predictivo, el detalle del camión y Factores de temperatura.
+
 ### Horas calendario
 
 ```dax

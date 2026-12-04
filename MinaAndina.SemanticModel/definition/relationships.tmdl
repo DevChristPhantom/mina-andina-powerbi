@@ -3,11 +3,6 @@ relationship edb44306-7fdd-44dc-a0e9-939b0fbfeed6
 	fromColumn: fact_ciclos_acarreo.fecha_hora_inicio
 	toColumn: LocalDateTable_1f086b2c-7337-4767-833f-001350ba94cb.Date
 
-relationship d557d7ad-dbc3-4ed8-8343-b7f380da6c1c
-	joinOnDateBehavior: datePartOnly
-	fromColumn: fact_ciclos_acarreo.fecha_operativa
-	toColumn: LocalDateTable_2dfa8e90-21bb-4825-a00e-a0627a3a8b00.Date
-
 relationship 4abeb611-6d1b-596c-8c09-0ddb5158f12b
 	fromColumn: fact_ciclos_acarreo.fecha_operativa
 	toColumn: Calendario.Fecha
@@ -86,4 +81,9 @@ relationship a347968a-1a61-54bd-b060-6843cc910809
 relationship 581dd74f-73a5-511d-80a3-162dc60af366
 	fromColumn: dim_operador.guardia
 	toColumn: dim_guardia.guardia
+
+relationship e0eaba43-4676-4435-97ff-6c1516342595
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.Fecha
+	toColumn: LocalDateTable_814cc61f-76e2-4a5e-9a0f-3492c34e188b.Date
 

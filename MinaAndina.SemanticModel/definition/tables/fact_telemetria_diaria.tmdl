@@ -40,6 +40,26 @@ table fact_telemetria_diaria
 		summarizeBy: none
 		sourceColumn: n_alertas
 
+	column 'Banda temperatura' = IF([temp_motor_max_c] >= 95, "Alta (95+ °C)", "Normal (<95 °C)")
+		dataType: string
+		lineageTag: f64ae8b5-8b5e-436f-976e-560151a361e3
+		summarizeBy: none
+
+	column 'Banda presión' = IF([presion_neumatico_min_psi] < 99, "Baja (<99 psi)", "Normal (99+ psi)")
+		dataType: string
+		lineageTag: dc6f12f2-4887-47a0-be20-a14a4fe61180
+		summarizeBy: none
+
+	column 'Banda vibración' = IF([vibracion_rms_g] >= 2.4, "Alta (2,4+ g)", "Normal (<2,4 g)")
+		dataType: string
+		lineageTag: d5c9f5f4-70c0-48b8-b816-892e61e748ac
+		summarizeBy: none
+
+	column 'Registro telemetría' = FORMAT([fecha], "yyyymmdd") & "-" & FORMAT([equipo_id], "0")
+		dataType: string
+		lineageTag: 199655e5-efbb-4013-9536-e47e96a35f41
+		summarizeBy: none
+
 	partition fact_telemetria_diaria = m
 		mode: import
 		source =

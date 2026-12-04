@@ -236,6 +236,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4030.6939490147406,
+            "y": 390.39840642146658
+          },
+          "nodeIndex": "Métrica de flota",
+          "nodeLineageTag": "58eb04d7-58b8-4345-a72b-37c102293306",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas las tablas",

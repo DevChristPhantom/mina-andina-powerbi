@@ -1,0 +1,200 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "189d0374d5d9c4b0e27e",
+  "position": {
+    "x": 45,
+    "y": 105,
+    "z": 1,
+    "height": 905,
+    "width": 1855,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "keyDriversVisual",
+    "query": {
+      "queryState": {
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_telemetria_diaria"
+                    }
+                  },
+                  "Property": "Registro telemetría"
+                }
+              },
+              "queryRef": "fact_telemetria_diaria.Registro telemetría",
+              "nativeQueryRef": "Registro telemetría"
+            }
+          ]
+        },
+        "ExpandBy": {
+          "projections": []
+        },
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_telemetria_diaria"
+                    }
+                  },
+                  "Property": "Banda presión"
+                }
+              },
+              "queryRef": "fact_telemetria_diaria.Banda presión",
+              "nativeQueryRef": "Banda presión"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_telemetria_diaria"
+                    }
+                  },
+                  "Property": "Banda vibración"
+                }
+              },
+              "queryRef": "fact_telemetria_diaria.Banda vibración",
+              "nativeQueryRef": "Banda vibración"
+            }
+          ]
+        },
+        "Target": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Temperatura máxima motor (°C)"
+                }
+              },
+              "queryRef": "_Medidas.Temperatura máxima motor (°C)",
+              "nativeQueryRef": "Temperatura máxima motor (°C)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Temperatura máxima motor (°C)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e3d63354805723b5a55e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_telemetria_diaria"
+              }
+            },
+            "Property": "temp_motor_max_c"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "aad7fc0e1a8cd9a8245c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_telemetria_diaria"
+              }
+            },
+            "Property": "presion_neumatico_min_psi"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "a6965b775be10240ed20",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_telemetria_diaria"
+              }
+            },
+            "Property": "vibracion_rms_g"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "fcb719b022622c7835c1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_telemetria_diaria"
+              }
+            },
+            "Property": "Banda presión"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4c502a5b54df5cecb6da",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_telemetria_diaria"
+              }
+            },
+            "Property": "Banda vibración"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "356d84ac7c22e45c7fac",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_telemetria_diaria"
+              }
+            },
+            "Property": "Registro telemetría"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

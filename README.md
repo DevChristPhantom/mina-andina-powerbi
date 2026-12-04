@@ -4,7 +4,7 @@
 
 **Portafolio Power BI con datos simulados.** Mina Andina es una mina ficticia de cobre a tajo abierto, situada a 4.200 m s. n. m. El período analizado es enero–junio de 2026. Los CSV fueron generados para este ejercicio; no corresponden a una operación real.
 
-![Recorrido de las seis páginas](docs/img/demo.gif)
+![Recorrido de las ocho páginas](docs/img/demo.gif)
 
 ## Hallazgo central
 
@@ -24,15 +24,19 @@ El acarreo entregó **5.574.036 t de mineral**, un **6,2 % más** que el plan de
 
 ## Informe
 
-Descarga el [PBIX v1.1](https://github.com/DevChristPhantom/mina-andina-powerbi/releases/tag/v1.1) para explorar el informe sin preparar el proyecto de desarrollo.
+Descarga el [PBIX v1.2](https://github.com/DevChristPhantom/mina-andina-powerbi/releases/tag/v1.2) para explorar el informe sin preparar el proyecto de desarrollo.
 
-El proyecto `MinaAndina.pbip` contiene seis páginas: Resumen ejecutivo, Acarreo, Flota, Confiabilidad, Planta y seguridad y Predictivo. Incluye 57 medidas DAX en seis carpetas, 48 tarjetas, 12 gráficos, un grupo de cálculo temporal, parámetros de productividad y precio, y el rol RLS `Supervisor Guardia A`.
+El proyecto `MinaAndina.pbip` contiene ocho páginas: Resumen ejecutivo, Acarreo, Flota, Confiabilidad, Planta y seguridad, Predictivo, Detalle de camión y Factores de temperatura. Incluye 58 medidas DAX, un grupo de cálculo temporal, parámetros de productividad y precio, un parámetro de campo para cambiar la métrica de flota, detección de anomalías en la serie de temperatura, una página de drillthrough por camión, el visual nativo de factores clave de influencia y el rol RLS `Supervisor Guardia A`.
+
+En Factores de temperatura, los registros con vibración alta (≥2,4 g) muestran una temperatura máxima media del motor 3,19 °C mayor que el resto. Es una asociación descriptiva, no una prueba de causalidad.
 
 | Resumen | Acarreo | Flota |
 |---|---|---|
 | ![](docs/img/01_resumen.png) | ![](docs/img/02_acarreo.png) | ![](docs/img/03_flota.png) |
 | Confiabilidad | Planta y seguridad | Predictivo |
 | ![](docs/img/04_confiabilidad.png) | ![](docs/img/05_planta_seguridad.png) | ![](docs/img/06_predictivo.png) |
+| Detalle de camión | Factores de temperatura | |
+| ![](docs/img/07_detalle_camion.png) | ![](docs/img/08_factores_temperatura.png) | |
 
 ## Calidad de datos
 

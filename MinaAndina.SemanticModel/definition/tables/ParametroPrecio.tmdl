@@ -1,7 +1,9 @@
 table ParametroPrecio
+	lineageTag: 70a92caf-e50a-43b8-a25c-38e4b346601a
 
 	column Valor
 		dataType: double
+		lineageTag: a86a56d9-eb1c-4c13-8b92-3e567bbd34d5
 		summarizeBy: none
 		sourceColumn: Valor
 

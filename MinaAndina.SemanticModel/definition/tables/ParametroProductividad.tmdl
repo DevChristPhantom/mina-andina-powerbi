@@ -1,7 +1,9 @@
 table ParametroProductividad
+	lineageTag: ea875938-b21a-4079-8624-d55967055d85
 
 	column Valor
 		dataType: int64
+		lineageTag: 442d332b-c4c1-4be1-bb03-43c56cd73938
 		summarizeBy: none
 		sourceColumn: Valor
 

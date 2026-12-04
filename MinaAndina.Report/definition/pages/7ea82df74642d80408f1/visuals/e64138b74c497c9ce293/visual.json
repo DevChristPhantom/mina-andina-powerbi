@@ -3,9 +3,9 @@
   "name": "e64138b74c497c9ce293",
   "position": {
     "x": 995,
-    "y": 570,
+    "y": 610,
     "z": 9,
-    "height": 440,
+    "height": 400,
     "width": 905,
     "tabOrder": 9
   },
@@ -42,11 +42,28 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Productividad (t/h operativa)"
+                  "Property": "Toneladas"
                 }
               },
-              "queryRef": "_Medidas.Productividad (t/h operativa)",
-              "nativeQueryRef": "Productividad (t/h operativa)"
+              "queryRef": "_Medidas.Toneladas",
+              "nativeQueryRef": "Toneladas",
+              "displayName": "Toneladas"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Métrica de flota"
+                    }
+                  },
+                  "Property": "Métrica de flota"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         }
@@ -61,7 +78,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Productividad (t/h operativa)"
+                "Property": "Toneladas"
               }
             },
             "direction": "Descending"
@@ -74,20 +91,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "51977e4c75ab5fbb0d65",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Productividad (t/h operativa)"
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "b5070c355c503c6926c6",
         "field": {

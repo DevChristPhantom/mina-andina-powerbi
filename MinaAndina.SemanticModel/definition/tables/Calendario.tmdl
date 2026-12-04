@@ -7,17 +7,26 @@ table Calendario
 		summarizeBy: none
 		sourceColumn: Fecha
 
+		variation Variation
+			isDefault
+			relationship: e0eaba43-4676-4435-97ff-6c1516342595
+			defaultHierarchy: LocalDateTable_814cc61f-76e2-4a5e-9a0f-3492c34e188b.'Jerarquía de fechas'
+
 	column Anio
 		dataType: int64
 		lineageTag: 6ab090e2-6031-4ea7-83fd-454f6708bbaa
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
 
 	column MesNumero
 		dataType: int64
 		lineageTag: 83df4639-1311-416f-a516-2873bf70294c
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: MesNumero
+
+		annotation SummarizationSetBy = Automatic
 
 	column Mes
 		dataType: string
@@ -29,8 +38,10 @@ table Calendario
 	column SemanaISO
 		dataType: int64
 		lineageTag: 31a3038b-a709-4769-abb4-c563dcc79904
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: SemanaISO
+
+		annotation SummarizationSetBy = Automatic
 
 	column DiaSemana
 		dataType: string

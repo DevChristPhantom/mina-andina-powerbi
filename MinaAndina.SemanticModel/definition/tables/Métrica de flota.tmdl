@@ -1,0 +1,49 @@
+table 'Métrica de flota'
+	lineageTag: 58eb04d7-58b8-4345-a72b-37c102293306
+
+	column 'Métrica de flota'
+		lineageTag: 4845a5a0-c8a1-457c-8c9f-fce8d5e91f68
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Métrica de flota Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Métrica de flota Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Métrica de flota Campos'
+		isHidden
+		lineageTag: 51a456b2-a092-4495-9875-dc2ad6713d43
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Métrica de flota Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Métrica de flota Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 6a86c832-45a4-4219-b35d-7494d3954637
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Métrica de flota' = calculated
+		mode: import
+		source =
+				{
+				    ("Toneladas", NAMEOF('_Medidas'[Toneladas]), 0),
+				    ("Disponibilidad física", NAMEOF('_Medidas'[Disponibilidad física]), 1),
+				    ("Productividad (t/h operativa)", NAMEOF('_Medidas'[Productividad (t/h operativa)]), 2),
+				    ("Utilización", NAMEOF('_Medidas'[Utilización]), 3)
+				}
+
+	annotation PBI_Id = 240de31d3ebb43048aaa930199a35105

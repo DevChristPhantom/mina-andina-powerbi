@@ -17,7 +17,6 @@ annotation PBI_ProTooling = ["DevMode"]
 ref table fact_ciclos_acarreo
 ref table DateTableTemplate_059b5f1e-7962-401d-9893-1f08b64c1814
 ref table LocalDateTable_1f086b2c-7337-4767-833f-001350ba94cb
-ref table LocalDateTable_2dfa8e90-21bb-4825-a00e-a0627a3a8b00
 ref table dim_equipo
 ref table dim_operador
 ref table dim_frente
@@ -36,6 +35,8 @@ ref table ParametroPrecio
 ref table ParametroProductividad
 ref table _Medidas
 ref table 'Inteligencia de tiempo'
+ref table 'Métrica de flota'
+ref table LocalDateTable_814cc61f-76e2-4a5e-9a0f-3492c34e188b
 
 ref role 'Supervisor Guardia A'
 
