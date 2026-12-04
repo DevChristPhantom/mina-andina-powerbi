@@ -1,6 +1,7 @@
 name: Best Practice Analyzer
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
