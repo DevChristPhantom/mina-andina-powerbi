@@ -8,7 +8,13 @@
 
 ## Hallazgo central
 
-El acarreo entregó **5.574.036 t de mineral**, un **6,2 % más** que el plan de 5.249.000 t. La planta produjo **22.060,45 t de Cu fino**, un **4,0 % menos** que el plan de 22.970 t. La brecha de Cu fino fue **−909,55 t**. La ley de cabeza y la recuperación de planta son las variables a revisar para explicar por qué más mineral no se convirtió en más cobre.
+El acarreo entregó **5.574.036 t de mineral**, un **6,2 % más** que el plan de 5.249.000 t. La planta produjo **22.060,45 t de Cu fino**, un **4,0 % menos** que el plan de 22.970 t. La brecha de Cu fino fue **−909,55 t**. ¿Por qué más mineral no se convirtió en más cobre?
+
+- **La ley no es el problema.** La ley de cabeza ponderada fue **0,555 %**, prácticamente igual a la del plan (0,550 %).
+- **El mineral extra no llegó a la planta.** De todo el mineral, **925.895 t (16,6 %)** se enviaron al stock de baja ley. La chancadora recibió 4.648.141 t y la planta procesó **4.657.356 t** (25.731 t/día, con 22,0 h de molino por día).
+- **La recuperación pesa.** La recuperación ponderada fue **85,27 %**. Cada punto de recuperación equivale a unas **259 t de Cu fino** en el semestre: con 86,5 % se habrían recuperado unas 318 t más, un tercio de la brecha.
+
+Conclusión para la gerencia: el cuello de botella está en la planta (capacidad de tratamiento y recuperación), no en el acarreo. Mover más mineral sin aumentar el tratamiento solo hace crecer el stock.
 
 ## Indicadores destacados
 
