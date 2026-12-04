@@ -15,7 +15,7 @@ table Calendario
 	column Anio
 		dataType: int64
 		lineageTag: 6ab090e2-6031-4ea7-83fd-454f6708bbaa
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Anio
 
 		annotation SummarizationSetBy = Automatic
@@ -23,7 +23,7 @@ table Calendario
 	column MesNumero
 		dataType: int64
 		lineageTag: 83df4639-1311-416f-a516-2873bf70294c
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: MesNumero
 
 		annotation SummarizationSetBy = Automatic
@@ -38,7 +38,7 @@ table Calendario
 	column SemanaISO
 		dataType: int64
 		lineageTag: 31a3038b-a709-4769-abb4-c563dcc79904
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: SemanaISO
 
 		annotation SummarizationSetBy = Automatic

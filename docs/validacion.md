@@ -18,5 +18,7 @@ La prueba de RLS con **Ver como > Supervisor Guardia A** redujo el total de acar
 
 Se comprobó en Power BI Desktop que el parámetro de campo cambia el gráfico de flota a Toneladas, que el drillthrough desde un camión abre su detalle filtrado (CAM-04 en la captura), y que Factores de temperatura muestra un resultado calculado: vibración alta asociada a +3,19 °C de temperatura máxima media. El visual de temperatura de Predictivo tiene activada la detección de anomalías. Las capturas y el PDF se generaron desde la versión 1.2.
 
+La revisión BPA excluye las tablas calculadas de la regla `DAX_MEASURES_UNQUALIFIED`: el parámetro de campo usa `NAMEOF` con referencias calificadas, como requiere Power BI. La regla sigue activa para medidas, columnas calculadas, KPI y elementos de cálculo.
+
 Al abrir en otro equipo, actualice el parámetro `RutaDatos` para apuntar a `data/raw/`.
 

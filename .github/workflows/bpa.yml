@@ -18,6 +18,12 @@ jobs:
           Invoke-WebRequest "https://github.com/TabularEditor/TabularEditor/releases/download/2.29.0/TabularEditor.Portable.zip" -OutFile te.zip
           Expand-Archive te.zip -DestinationPath te
           Invoke-WebRequest "https://raw.githubusercontent.com/microsoft/Analysis-Services/master/BestPracticeRules/BPARules.json" -OutFile BPARules.json
+          # NAMEOF in Power BI field parameters requires qualified measure references.
+          # Keep this BPA rule for measures, columns, KPIs and calculation items.
+          $rules = Get-Content BPARules.json -Raw | ConvertFrom-Json
+          $fieldParameterRule = $rules | Where-Object ID -eq 'DAX_MEASURES_UNQUALIFIED'
+          $fieldParameterRule.Scope = 'Measure, CalculatedColumn, KPI, CalculationItem'
+          $rules | ConvertTo-Json -Depth 20 | Set-Content BPARules.json -Encoding UTF8
 
       - name: Analizar el modelo semántico
         shell: pwsh
